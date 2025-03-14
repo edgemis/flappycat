@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1;">
+        <ui:VisualElement style="flex-grow: 1; -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(0, 0, 0); font-size: 20px; text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); -unity-text-align: upper-center; align-items: center; flex-direction: row; top: 0; position: absolute; justify-content: center; align-self: flex-start; width: 100%; background-color: rgba(21, 51, 118, 0.38);">
+            <ui:Label text="Score:" name="ScoreLabel" />
+            <ui:Label text="Label" name="Score" />
+            <ui:Label text="Time:" name="TimeLabel" />
+            <ui:Label text="Label" name="Time" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,8 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <engine:VisualElement style="flex-grow: 1; background-color: rgba(130, 0, 15, 0.36); text-shadow: 0 0 0 rgb(0, 0, 0); -unity-text-outline-color: rgba(0, 0, 0, 0);">
+        <engine:VisualElement name="VisualElement" style="flex-grow: 1; width: 50%; align-items: stretch; position: relative; left: 25%; right: 25%; align-content: auto; -unity-text-align: middle-left; background-color: rgba(65, 128, 152, 0); opacity: 1; justify-content: space-evenly;">
+            <engine:Label text="Game Over!!!" style="-unity-text-align: middle-center; font-size: 64px; -unity-font-definition: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&amp;guid=daabba0021ccb33478d0bf47da7ec48a&amp;type=3#NotInter-Regular&quot;); -unity-font-style: italic; -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(241, 83, 83); text-shadow: 24px 24px 24px rgba(0, 0, 0, 0.6); transition-property: opacity; transition-duration: 1s;" />
+            <engine:Button text="Play Again!" name="Play" style="font-size: 32px;" />
+        </engine:VisualElement>
+    </engine:VisualElement>
+</engine:UXML>
