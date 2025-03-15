@@ -10,7 +10,7 @@ public class MainMenuController : MonoBehaviour
     {
        Button playButton = uiDoc.rootVisualElement.Q<Button>("Play");
        playButton.RegisterCallback<ClickEvent>(e => {HandleplayClick();});
-       playButton.RegisterCallback<KeyDownEvent>(e => {HandleplayClick();});
+       playButton.RegisterCallback<KeyDownEvent>(e => {HandleplayClick();});                      
     }
 
     private void HandleplayClick()

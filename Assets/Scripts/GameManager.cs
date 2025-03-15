@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using UnityEngine.SceneManagement;
+
 
 public class GameManager : MonoBehaviour
 {
@@ -16,8 +16,9 @@ public class GameManager : MonoBehaviour
     //[SerializeField] private float maxSpeed;
     [SerializeField] private float speedIncrement;
     [SerializeField] private HUDHandler hudHandler;
+    [SerializeField] private HUDHandler gameOverHudHandler;
     [SerializeField] private Player player;    
-    [SerializeField] private UIDocument gameOverUI;
+    //[SerializeField] private UIDocument gameOverUI;
 
     private Vector2 direction = new Vector2(-1,0);
 
@@ -25,7 +26,7 @@ public class GameManager : MonoBehaviour
     private float totalTimer = 0;
     private float distance = 0;
     private float spawnGap;
-    private int score;
+    //private int score;
     private bool over;
 
     private GameData gameData = new();
@@ -43,16 +44,13 @@ public class GameManager : MonoBehaviour
             Instance = this; 
         } 
     }
-    
-    private void HandleplayClick()
-    {
-        SceneManager.LoadScene("Game");
-    }
 
     void Start()
     {
         spawnGap = 0;
-        hudHandler.Init(gameData);
+        hudHandler.InitGame(gameData);
+        var highScore = PlayerPrefs.GetInt("high_score");
+        gameData.HighScore = highScore;
     }
 
     void Update()
@@ -74,10 +72,8 @@ public class GameManager : MonoBehaviour
             speed += speedIncrement;
             var gapRng = Random.Range(-spawnGapVariance, spawnGapVariance);
             spawnGap = spawnGapDefault + gapRng;
-//            Debug.Log(spawnGap);
             var rng = Random.Range(0,2);
             var spawnPoint = rng > 0 ? spawnAreaTop : spawnArea;
-            //var spawnPoint = spawnArea;
             var pillar =Instantiate(pillarPrefab, spawnPoint);
             pillars.Add(pillar);
         }
@@ -100,17 +96,20 @@ public class GameManager : MonoBehaviour
     {
         over = true;
         player.Meow();
-        gameOverUI.gameObject.SetActive(true);
-        Button playButton = gameOverUI.rootVisualElement.Q<Button>("Play");
-        playButton.RegisterCallback<ClickEvent>(e => {HandleplayClick();});
-        playButton.RegisterCallback<KeyDownEvent>(e => {HandleplayClick();});
-
+        gameOverHudHandler.gameObject.SetActive(true);
+        gameOverHudHandler.InitGameOver(gameData);
+        if (gameData.Score > gameData.HighScore) 
+        {
+            gameData.HighScore = gameData.Score;
+            PlayerPrefs.SetInt("high_score", gameData.HighScore);
+        }
     }
 
     public void AddScore(int points)
     {
-        score += points;
-        Debug.Log(score);
-        gameData.Score = score;
+        if (over) return;
+        gameData.Score += points;
+        Debug.Log(gameData.Score);
+        gameData.Score = gameData.Score;
     }
 }

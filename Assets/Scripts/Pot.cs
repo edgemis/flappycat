@@ -5,7 +5,7 @@ public class Pot : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D body;   
     [SerializeField] private List<AudioClip> sounds;
-    [SerializeField] private AudioSource audio; 
+    [SerializeField] private AudioSource audioSource; 
 
     public bool Active{ get; private set;}
     private int score = 1;
@@ -18,7 +18,7 @@ public class Pot : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(Active && collision.gameObject.CompareTag("Player"))
+        if(Active && (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Pot")))
         {
             hit = true;
         }
@@ -29,8 +29,7 @@ public class Pot : MonoBehaviour
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             body.excludeLayers = LayerMask.GetMask("Player");
             var rng = Random.Range(0, sounds.Count);
-            audio.PlayOneShot(sounds[rng]);
-             //ollision.gameObject.GetComponent<AudioSource>().Play();
+            audioSource.PlayOneShot(sounds[rng]);
         }
     }
 

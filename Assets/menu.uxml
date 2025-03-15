@@ -1,7 +1,8 @@
 <engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <engine:VisualElement style="flex-grow: 1; background-color: rgb(100, 155, 161);">
-        <engine:VisualElement name="VisualElement" style="flex-grow: 1; width: 50%; align-items: stretch; position: relative; left: 25%; right: 25%; align-content: auto; -unity-text-align: middle-left; background-color: rgba(65, 128, 152, 0); opacity: 1; justify-content: space-around;">
-            <engine:Button text="Play!" name="Play" />
+        <engine:VisualElement name="VisualElement" style="flex-grow: 1; width: 50%; align-items: stretch; position: relative; left: 25%; right: 25%; align-content: auto; -unity-text-align: middle-left; background-color: rgba(65, 128, 152, 0); opacity: 1; justify-content: space-between; align-self: stretch; flex-direction: column; height: 50%; margin-top: 10%; margin-bottom: 20%;">
+            <engine:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprites/bubble_cat2.png?fileID=21300000&amp;guid=3fdca99f1bd76d444ac00059598c3b64&amp;type=3#bubble_cat2&quot;); height: 396px; background-size: 100% 100%; -unity-background-scale-mode: scale-to-fit;" />
+            <engine:Button text="Play!" name="Play" style="font-size: 56px;" />
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

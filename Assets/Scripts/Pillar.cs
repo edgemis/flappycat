@@ -13,17 +13,9 @@ public class Pillar : MonoBehaviour
         transform.Translate(new Vector2(0, rng));      
     }
 
-    // Update is called once per frame
-    // void Update()
-    // {
-    //     var dt = Time.deltaTime;
-    //     transform.Translate(direction * dt * speed);
-    // }
-
     public void Move(Vector2 direction)
     {
-       //transform.Translate(direction);
-        //body.MovePosition(direction);
+        //transform.Translate(direction);
         body.linearVelocity = direction;
         pot.Move(direction);
     }

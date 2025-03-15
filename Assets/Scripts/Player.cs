@@ -6,7 +6,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float potBoost;
     [SerializeField] private Rigidbody2D body;   
-    [SerializeField] private AudioSource audio;  
+    [SerializeField] private AudioSource audioSource;  
     [SerializeField] private AudioClip jumpSfx;
     [SerializeField] private AudioClip meowSfx;
 
@@ -21,13 +21,12 @@ public class Player : MonoBehaviour
     private void Jump()
     {
         body.linearVelocity = new Vector2(0, jumpForce);
-        audio.PlayOneShot(jumpSfx);
-            //body.linearVelocity = new Vector2(0.1f, jumpForce);
+        audioSource.PlayOneShot(jumpSfx);
     }
 
     public void Meow()
     {
-        audio.PlayOneShot(meowSfx);        
+        audioSource.PlayOneShot(meowSfx);        
     }
 
     void Update()

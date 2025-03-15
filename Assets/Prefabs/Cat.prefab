@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4381500644122304358}
   - component: {fileID: 8581354367859036808}
   - component: {fileID: 4889152597749135463}
+  - component: {fileID: 2072468887854314941}
   m_Layer: 3
   m_Name: Cat
   m_TagString: Player
@@ -80,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 3fdca99f1bd76d444ac00059598c3b64, type: 3}
+  m_Sprite: {fileID: -56675472053276362, guid: 62573eee35c06bc48b5e7af8ffb6dd4f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -106,7 +107,7 @@ MonoBehaviour:
   jumpForce: 10
   potBoost: 1
   body: {fileID: 4381500644122304358}
-  audio: {fileID: 4889152597749135463}
+  audioSource: {fileID: 4889152597749135463}
   jumpSfx: {fileID: 8300000, guid: 7eba7abca9dd6504e9ee722ab157d089, type: 3}
   meowSfx: {fileID: 8300000, guid: 7fbfb5c095cb8e34e8b7437d8e76463b, type: 3}
 --- !u!50 &4381500644122304358
@@ -269,3 +270,25 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!95 &2072468887854314941
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3092132004062313643}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ba7730fd59a06064b8a88c4176dd8572, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
