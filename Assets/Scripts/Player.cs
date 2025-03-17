@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class Player : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class Player : MonoBehaviour
     [SerializeField] private AudioClip meowSfx;
 
     private InputAction jumpAction;
+    private bool active;
 
     void Start()
     {
@@ -18,8 +20,10 @@ public class Player : MonoBehaviour
         Jump();
     }
 
-    private void Jump()
+    public void Jump()
     {
+        //if (EventSystem.current.IsPointerOverGameObject()) return;
+        //if (Time.timeScale == 0) return;
         body.linearVelocity = new Vector2(0, jumpForce);
         audioSource.PlayOneShot(jumpSfx);
     }
@@ -31,7 +35,13 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (!active || GameManager.Instance.Paused) return;
         if (jumpAction.triggered) Jump();
+    }
+
+    public void SetActive(bool on)
+    {
+        active = on;
     }
 
     

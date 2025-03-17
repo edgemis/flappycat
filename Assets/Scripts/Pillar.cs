@@ -6,10 +6,11 @@ public class Pillar : MonoBehaviour
 
     [SerializeField] private Rigidbody2D body;   
     [SerializeField] private Pot pot;  
+    [SerializeField] private float heightVariance;
 
     void Start()
     {
-        var rng = Random.Range(-2f,2f);
+        var rng = Random.Range(-heightVariance, heightVariance);
         transform.Translate(new Vector2(0, rng));      
     }
 

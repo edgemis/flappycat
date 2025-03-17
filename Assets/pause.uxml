@@ -1,0 +1,12 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/uss.uss?fileID=7433441132597879392&amp;guid=78c07a9c7c6d90448ab281cc5f2410bb&amp;type=3#uss" />
+    <engine:VisualElement style="flex-grow: 1; background-color: rgba(75, 75, 75, 0.36); text-shadow: 0 0 0 rgb(0, 0, 0); -unity-text-outline-color: rgba(0, 0, 0, 0);">
+        <engine:VisualElement name="VisualElement" style="flex-grow: 1; width: 50%; align-items: center; position: relative; left: 25%; right: 25%; align-content: auto; -unity-text-align: middle-left; background-color: rgba(65, 128, 152, 0); opacity: 1; justify-content: space-evenly; margin-top: 10%;">
+            <engine:Label text="Paused" style="-unity-text-align: middle-center; font-size: 64px; -unity-font-definition: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=2230732570650464555&amp;guid=daabba0021ccb33478d0bf47da7ec48a&amp;type=3#NotInter-Regular&quot;); -unity-font-style: bold-and-italic; -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(226, 241, 83); text-shadow: 24px 24px 24px rgba(0, 0, 0, 0.6); transition-property: opacity; transition-duration: 1s; color: rgb(0, 0, 0);" />
+            <engine:VisualElement name="VisualElement" style="flex-grow: 1; -unity-text-align: middle-center; flex-direction: row; align-content: center; align-self: center; height: 20%; max-height: 20%;">
+                <engine:Label text="High Score:" name="HighScoreLabel" style="font-size: 24px; -unity-font-style: bold; color: rgb(147, 147, 147);" />
+                <engine:Label text="666" name="HighScore" style="font-size: 32px; -unity-font-style: bold; color: rgb(147, 147, 147);" />
+            </engine:VisualElement>
+        </engine:VisualElement>
+    </engine:VisualElement>
+</engine:UXML>

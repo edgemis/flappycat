@@ -4,18 +4,11 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
-    [SerializeField] private UIDocument uiDoc;
+    [SerializeField] private UIHandler uiHandler;
 
     private void Awake()
     {
-       Button playButton = uiDoc.rootVisualElement.Q<Button>("Play");
-       playButton.RegisterCallback<ClickEvent>(e => {HandleplayClick();});
-       playButton.RegisterCallback<KeyDownEvent>(e => {HandleplayClick();});                      
-    }
-
-    private void HandleplayClick()
-    {
-        SceneManager.LoadScene("Game");
+       uiHandler.InitMainMenu();                
     }
 
     private void OnDestroy()

@@ -15,8 +15,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float speed;
     //[SerializeField] private float maxSpeed;
     [SerializeField] private float speedIncrement;
-    [SerializeField] private HUDHandler hudHandler;
-    [SerializeField] private HUDHandler gameOverHudHandler;
+    [SerializeField] private UIHandler hudHandler;
+    [SerializeField] private UIHandler gameOverHudHandler;
+    [SerializeField] private UIHandler pauseHudHandler;
     [SerializeField] private Player player;    
     //[SerializeField] private UIDocument gameOverUI;
 
@@ -28,10 +29,13 @@ public class GameManager : MonoBehaviour
     private float spawnGap;
     //private int score;
     private bool over;
+    private bool paused;
 
     private GameData gameData = new();
     
     public static GameManager Instance { get; private set; }
+    public bool Over{get{return over;}}
+    public bool Paused{get{return paused;}}
 
     private void Awake() 
     { 
@@ -47,10 +51,12 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1;
         spawnGap = 0;
         hudHandler.InitGame(gameData);
         var highScore = PlayerPrefs.GetInt("high_score");
         gameData.HighScore = highScore;
+        player.SetActive(true);
     }
 
     void Update()
@@ -96,6 +102,7 @@ public class GameManager : MonoBehaviour
     {
         over = true;
         player.Meow();
+        player.SetActive(false);
         gameOverHudHandler.gameObject.SetActive(true);
         gameOverHudHandler.InitGameOver(gameData);
         if (gameData.Score > gameData.HighScore) 
@@ -111,5 +118,22 @@ public class GameManager : MonoBehaviour
         gameData.Score += points;
         Debug.Log(gameData.Score);
         gameData.Score = gameData.Score;
+    }
+
+    public void PauseGame()
+    {
+        if (!paused)
+        {
+            Time.timeScale = 0;
+            paused = true;
+            pauseHudHandler.gameObject.SetActive(true);
+            pauseHudHandler.InitPause(gameData);
+        }
+        else 
+        {
+            Time.timeScale = 1;
+            paused = false;
+            pauseHudHandler.gameObject.SetActive(false);
+        }
     }
 }

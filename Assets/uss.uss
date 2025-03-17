@@ -1,0 +1,16 @@
+Label{
+    color: yellow;
+    -unity-font-style: bold;
+    font-size: 32px;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: black;
+}
+
+Button{
+    border-width: 3px;
+    border-color: black;
+    border-radius: 8px;
+    background-color: yellow;
+    font-size: 24px;
+    opacity: 0.9;
+}
