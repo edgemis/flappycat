@@ -89,8 +89,8 @@ public class UIHandler : MonoBehaviour
         GameManager.Instance.PauseGame();
         var button = uiDoc.rootVisualElement.Q<Button>("Pause");
         //if (button == null) return;
-        if (GameManager.Instance.Paused) button.text = "Unpause";
-        else button.text = "Pause";
+        if (GameManager.Instance.Paused) button.text = "Un<u>pause</u>";
+        else button.text = "<u>Pause</u>";
     }
 
     public void HandleReturnClick()

@@ -116,7 +116,6 @@ public class GameManager : MonoBehaviour
     {
         if (over) return;
         gameData.Score += points;
-        Debug.Log(gameData.Score);
         gameData.Score = gameData.Score;
     }
 

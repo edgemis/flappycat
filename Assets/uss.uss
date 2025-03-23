@@ -1,9 +1,9 @@
 Label{
     color: yellow;
     -unity-font-style: bold;
-    font-size: 32px;
     -unity-text-outline-width: 3px;
     -unity-text-outline-color: black;
+    -unity-font-definition: url(project://database/Assets/Fonts/GloriaHallelujah.ttf);
 }
 
 Button{
@@ -13,4 +13,9 @@ Button{
     background-color: yellow;
     font-size: 24px;
     opacity: 0.9;
+    -unity-font-definition: url(project://database/Assets/Fonts/GloriaHallelujah.ttf);
+}
+
+Button:focus{
+        border-color: white;
 }

@@ -2,13 +2,13 @@
     <Style src="project://database/Assets/uss.uss?fileID=7433441132597879392&amp;guid=78c07a9c7c6d90448ab281cc5f2410bb&amp;type=3#uss" />
     <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
         <ui:VisualElement name="VisualElement" style="flex-grow: 1; position: absolute; top: auto; left: 22px; bottom: 22px;">
-            <ui:Button text="Pause" name="Pause" />
+            <ui:Button text="&lt;u&gt;Pause&lt;/u&gt;" name="Pause" />
         </ui:VisualElement>
-        <ui:VisualElement name="VisualElement" style="flex-grow: 1; -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(0, 0, 0); font-size: 20px; text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); -unity-text-align: upper-center; align-items: center; flex-direction: row; top: 46px; position: absolute; justify-content: center; align-self: flex-start; width: 332px; background-color: rgba(138, 200, 255, 0); left: 0;">
+        <ui:VisualElement name="VisualElement" style="flex-grow: 1; -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(0, 0, 0); font-size: 32px; text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); -unity-text-align: upper-center; align-items: center; flex-direction: row; top: 46px; position: absolute; justify-content: center; align-self: flex-start; width: 332px; background-color: rgba(138, 200, 255, 0); left: 0;">
             <ui:Label text="Score:" name="ScoreLabel" />
             <ui:Label text="Label" name="Score" />
         </ui:VisualElement>
-        <ui:VisualElement name="VisualElement" style="flex-grow: 1; -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(0, 0, 0); font-size: 20px; text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); -unity-text-align: upper-center; align-items: center; flex-direction: row; top: 46px; position: absolute; justify-content: center; align-self: flex-start; width: 330px; background-color: rgba(138, 200, 255, 0); left: auto; right: 0;">
+        <ui:VisualElement name="VisualElement" style="flex-grow: 1; -unity-text-outline-width: 2px; -unity-text-outline-color: rgb(0, 0, 0); font-size: 32px; text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); -unity-text-align: upper-center; align-items: center; flex-direction: row; top: 46px; position: absolute; justify-content: center; align-self: flex-start; width: 330px; background-color: rgba(138, 200, 255, 0); left: auto; right: 0;">
             <ui:Label text="Time:" name="TimeLabel" />
             <ui:Label text="Label" name="Time" />
         </ui:VisualElement>
