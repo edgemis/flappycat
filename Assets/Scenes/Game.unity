@@ -585,6 +585,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pillarPrefab: {fileID: 3151309824595083842, guid: 69700acaa9d99f54cb872e2a2475e826, type: 3}
+  bgObjectPrefabs:
+  - {fileID: 2390610413765416709, guid: bf1eee31bfc0c824f9ae338ccef36629, type: 3}
   spawnArea: {fileID: 1949932459}
   spawnAreaTop: {fileID: 71845231}
   destroyArea: {fileID: 1925185550}
