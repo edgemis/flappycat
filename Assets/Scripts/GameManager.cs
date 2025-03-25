@@ -18,17 +18,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private UIHandler hudHandler;
     [SerializeField] private UIHandler gameOverHudHandler;
     [SerializeField] private UIHandler pauseHudHandler;
-    [SerializeField] private Player player;    
+    [SerializeField] private Player player;  
+    [SerializeField] private List<BgObject> bgObjects;
 
     private Vector2 direction = new Vector2(-1,0);
 
     private List<Pillar> pillars = new();
-    private List<BgObject> bgObjects = new();
+
     private float totalTimer = 0;
     private float distance = 0;
-    private float propDistance = 0;
     private float spawnGap;
-    private float propGap;
     private bool over;
     private bool paused;
 
@@ -54,7 +53,6 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1;
         spawnGap = 0;
-        propGap = spawnGapDefault * 2;
         hudHandler.InitGame(gameData);
         var highScore = PlayerPrefs.GetInt("high_score");
         gameData.HighScore = highScore;
@@ -74,7 +72,6 @@ public class GameManager : MonoBehaviour
         totalTimer += dt;
         gameData.Time = totalTimer;
         distance += dt * speed;
-        propDistance += dt * speed;
         if (distance >= spawnGap)
         {
             distance = 0;
@@ -85,14 +82,6 @@ public class GameManager : MonoBehaviour
             var spawnPoint = rng > 0 ? spawnAreaTop : spawnArea;
             var pillar =Instantiate(pillarPrefab, spawnPoint);
             pillars.Add(pillar);
-        }
-
-        if (propDistance >= propGap)
-        {
-            var rng = Random.Range(0,bgObjectPrefabs.Count);
-            var obj = Instantiate(bgObjectPrefabs[rng], spawnArea);
-            bgObjects.Add(obj);
-            propDistance = 0;
         }
 
         List<Pillar> pillarsToRemove = new();
@@ -108,17 +97,10 @@ public class GameManager : MonoBehaviour
             Destroy(pillar.gameObject);
         }
 
-        List<BgObject> objectsToRemove = new();
         foreach (var obj in bgObjects)
         {
             obj.Move(direction * speed);
-            if (obj.transform.position.x < destroyArea.position.x) objectsToRemove.Add(obj);
-        }
-
-        foreach (var obj in objectsToRemove)
-        {
-            bgObjects.Remove(obj);
-            Destroy(obj.gameObject);
+            if (obj.transform.position.x < destroyArea.position.x) obj.transform.position = new Vector2(spawnArea.position.x, obj.transform.position.y);   
         }
     }
 
