@@ -12,6 +12,4 @@ public class GameData
     public int HighScore { get; set; }    
     [CreateProperty]
     public float Time { get; set; }
-    // [CreateProperty]
-    // public float TimeInt { get{ return (int)Time;} }
 }

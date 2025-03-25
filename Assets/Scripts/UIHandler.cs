@@ -38,7 +38,7 @@ public class UIHandler : MonoBehaviour
             dataSourcePath = new PropertyPath(nameof(GameData.Time)),
             bindingMode = BindingMode.ToTarget
         };
-        timeBinding.sourceToUiConverters.AddConverter((ref float t) => ((int)t).ToString() + "s");
+        timeBinding.sourceToUiConverters.AddConverter((ref float t) => ((int)t).ToString() + " s");
         timeLabel.SetBinding(nameof(Label.text), timeBinding);
         
 
@@ -88,7 +88,6 @@ public class UIHandler : MonoBehaviour
         if (!gameObject.activeInHierarchy) return;
         GameManager.Instance.PauseGame();
         var button = uiDoc.rootVisualElement.Q<Button>("Pause");
-        //if (button == null) return;
         if (GameManager.Instance.Paused) button.text = "Un<u>pause</u>";
         else button.text = "<u>Pause</u>";
     }
