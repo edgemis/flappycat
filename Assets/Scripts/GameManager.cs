@@ -14,27 +14,20 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float spawnGapVariance;
     [SerializeField] private float speed;
     [SerializeField] private float speedIncrement;
-    [SerializeField] private UIHandler hudHandler;
-    [SerializeField] private UIHandler gameOverHudHandler;
-    [SerializeField] private UIHandler pauseHudHandler;
+    [SerializeField] private UIHandler uiHandler;
     [SerializeField] private Player player;  
     [SerializeField] private List<BgObject> bgObjects;
 
     private Vector2 direction = new Vector2(-1,0);
-
     private List<Pillar> pillars = new();
-
     private float totalTimer = 0;
     private float distance = 0;
     private float spawnGap;
-    private bool over;
-    private bool paused;
-
     private GameData gameData = new();
     
     public static GameManager Instance { get; private set; }
-    public bool Over{get{return over;}}
-    public bool Paused{get{return paused;}}
+    public bool Over{get{ return gameData.State == GameState.GameOver; } }
+    public bool Paused{get { return gameData.State == GameState.Paused; } }
 
     private void Awake() 
     { 
@@ -52,7 +45,8 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1;
         spawnGap = 0;
-        hudHandler.InitGame(gameData);
+        gameData.State = GameState.InGame;
+        uiHandler.InitUIs(gameData);
         var highScore = PlayerPrefs.GetInt("high_score");
         gameData.HighScore = highScore;
         player.SetActive(true);
@@ -66,7 +60,7 @@ public class GameManager : MonoBehaviour
             if (obj.transform.position.x < destroyArea.position.x) obj.transform.position = new Vector2(spawnArea.position.x, obj.transform.position.y);   
         }
 
-        if (over) return;
+        if (Over) return;
         if (player.transform.position.x < gameOverArea.position.x)
         {
             GameOver();
@@ -105,11 +99,9 @@ public class GameManager : MonoBehaviour
 
     private void GameOver()
     {
-        over = true;
+        gameData.State = GameState.GameOver;
         player.Meow();
         player.SetActive(false);
-        gameOverHudHandler.gameObject.SetActive(true);
-        gameOverHudHandler.InitGameOver(gameData);
         if (gameData.Score > gameData.HighScore) 
         {
             gameData.HighScore = gameData.Score;
@@ -119,25 +111,22 @@ public class GameManager : MonoBehaviour
 
     public void AddScore(int points)
     {
-        if (over) return;
+        if (Over) return;
         gameData.Score += points;
         gameData.Score = gameData.Score;
     }
 
     public void PauseGame()
     {
-        if (!paused)
+        if (!Paused && !Over)
         {
             Time.timeScale = 0;
-            paused = true;
-            pauseHudHandler.gameObject.SetActive(true);
-            pauseHudHandler.InitPause(gameData);
+            gameData.State = GameState.Paused;
         }
-        else 
+        else if (!Over)
         {
             Time.timeScale = 1;
-            paused = false;
-            pauseHudHandler.gameObject.SetActive(false);
+            gameData.State = GameState.InGame;
         }
     }
 }

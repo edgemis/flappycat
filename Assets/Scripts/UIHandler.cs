@@ -7,33 +7,36 @@ using UnityEngine.InputSystem;
 
 public class UIHandler : MonoBehaviour
 {
-    [SerializeField] private UIDocument uiDoc;
+    [SerializeField] private UIDocument hudDoc;
+    [SerializeField] private UIDocument pauseDoc;
+    [SerializeField] private UIDocument gameOverDoc;
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
+    private GameData data;
 
-    public void InitMainMenu()
+    public void InitUIs(GameData data)
     {
-        Button playButton = uiDoc.rootVisualElement.Q<Button>("Play");
-        playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
-        playButton.RegisterCallback<KeyDownEvent>(e => {if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});  
-        playButton.Focus();   
+        this.data = data;
+        InitGame();
+        InitGameOver();
+        InitPause();
     }
 
-    public void InitGame(GameData data)
+    public void InitGame()
     {
-        Button pauseButton = uiDoc.rootVisualElement.Q<Button>("Pause");
+        hudDoc.gameObject.SetActive(true);
+        Button pauseButton = hudDoc.rootVisualElement.Q<Button>("Pause");
         pauseButton.RegisterCallback<ClickEvent>(e => {HandlePauseClick();});
         pauseButton.RegisterCallback<KeyDownEvent>(e => {  if (e.keyCode == KeyCode.Return)  HandlePauseClick();});
-        //pauseButton.Focus();
 
-        uiDoc.rootVisualElement.dataSource = data;
-        Label scoreLabel = uiDoc.rootVisualElement.Q<Label>("Score");
+        hudDoc.rootVisualElement.dataSource = data;
+        Label scoreLabel = hudDoc.rootVisualElement.Q<Label>("Score");
         scoreLabel.SetBinding(nameof(Label.text), new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(GameData.Score)),
             bindingMode = BindingMode.ToTarget
         });
-        Label timeLabel = uiDoc.rootVisualElement.Q<Label>("Time");
+        Label timeLabel = hudDoc.rootVisualElement.Q<Label>("Time");
         var timeBinding = new DataBinding{
             dataSourcePath = new PropertyPath(nameof(GameData.Time)),
             bindingMode = BindingMode.ToTarget
@@ -41,23 +44,23 @@ public class UIHandler : MonoBehaviour
         timeBinding.sourceToUiConverters.AddConverter((ref float t) => ((int)t).ToString() + " s");
         timeLabel.SetBinding(nameof(Label.text), timeBinding);
         
-
-
     }
 
-    public void InitGameOver(GameData data)
+    private void InitGameOver()
     {
-        Button playButton = uiDoc.rootVisualElement.Q<Button>("Play");
+        gameOverDoc.gameObject.SetActive(true);
+        gameOverDoc.rootVisualElement.visible = false;
+        Button playButton = gameOverDoc.rootVisualElement.Q<Button>("Play");
         playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
         playButton.RegisterCallback<KeyDownEvent>(e => {  if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});
         playButton.Focus(); 
 
-        Button returnButton = uiDoc.rootVisualElement.Q<Button>("Return");
+        Button returnButton = gameOverDoc.rootVisualElement.Q<Button>("Return");
         returnButton.RegisterCallback<ClickEvent>(e => {HandleReturnClick();});
         returnButton.RegisterCallback<KeyDownEvent>(e => { if (confirmKeys.Contains(e.keyCode)) HandleReturnClick();});
 
-        uiDoc.rootVisualElement.dataSource = data;
-        Label scoreLabel = uiDoc.rootVisualElement.Q<Label>("HighScore");
+        gameOverDoc.rootVisualElement.dataSource = data;
+        Label scoreLabel = gameOverDoc.rootVisualElement.Q<Label>("HighScore");
         scoreLabel.SetBinding(nameof(Label.text), new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(GameData.HighScore)),
@@ -65,10 +68,12 @@ public class UIHandler : MonoBehaviour
         });
     }
 
-    public void InitPause(GameData data)
+    private void InitPause()
     {
-        uiDoc.rootVisualElement.dataSource = data;
-        Label scoreLabel = uiDoc.rootVisualElement.Q<Label>("HighScore");
+        pauseDoc.gameObject.SetActive(true);
+        gameOverDoc.rootVisualElement.visible = false;
+        pauseDoc.rootVisualElement.dataSource = data;
+        Label scoreLabel = pauseDoc.rootVisualElement.Q<Label>("HighScore");
         scoreLabel.SetBinding(nameof(Label.text), new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(GameData.HighScore)),
@@ -76,19 +81,34 @@ public class UIHandler : MonoBehaviour
         });
     }
 
-        
+    private void PauseGame()
+    {
+        pauseDoc.rootVisualElement.visible = true;
+    }
+
+    private void ResumeGame()
+    {
+        pauseDoc.rootVisualElement.visible = false;
+    }
+    
+    private void GameOver()
+    {
+        gameOverDoc.rootVisualElement.visible = true;
+        hudDoc.rootVisualElement.Q<Button>("Pause").visible = false;
+    }
+  
     public void HandlePlayClick()
     {
         if (!gameObject.activeInHierarchy) return;
         SceneManager.LoadScene("Game");
     }
 
-    public void HandlePauseClick()
+    private void HandlePauseClick()
     {
         if (!gameObject.activeInHierarchy) return;
         GameManager.Instance.PauseGame();
-        var button = uiDoc.rootVisualElement.Q<Button>("Pause");
-        if (GameManager.Instance.Paused) button.text = "Un<u>pause</u>";
+        var button = hudDoc.rootVisualElement.Q<Button>("Pause");
+        if (data.State == GameState.Paused) button.text = "Un<u>pause</u>";
         else button.text = "<u>Pause</u>";
     }
 
@@ -96,6 +116,13 @@ public class UIHandler : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy) return;
         SceneManager.LoadScene("MainMenu");
+    }
+
+    private void Update()
+    {
+        if (data.State == GameState.Paused) PauseGame();
+        else if (data.State == GameState.GameOver) GameOver();
+        else if (data.State == GameState.InGame) ResumeGame();
     }
 
 }

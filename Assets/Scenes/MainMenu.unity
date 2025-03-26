@@ -837,8 +837,8 @@ GameObject:
   - component: {fileID: 632403708}
   - component: {fileID: 632403707}
   - component: {fileID: 632403709}
-  - component: {fileID: 632403710}
   - component: {fileID: 632403711}
+  - component: {fileID: 632403712}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -892,7 +892,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c9d76ebe7f649745ab4527a14e1d7cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiHandler: {fileID: 632403710}
+  uiHandler: {fileID: 632403712}
   spawnArea: {fileID: 1866439688}
   destroyArea: {fileID: 2011176932}
   speed: 1
@@ -910,19 +910,6 @@ MonoBehaviour:
   - {fileID: 268806312}
   - {fileID: 466755685}
   - {fileID: 1822019119}
---- !u!114 &632403710
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 632403705}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b731c98a30e8a04db67423b049d4777, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  uiDoc: {fileID: 632403707}
 --- !u!114 &632403711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1026,8 +1013,8 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 632403710}
-        m_TargetAssemblyTypeName: HUDHandler, Assembly-CSharp
+      - m_Target: {fileID: 632403712}
+        m_TargetAssemblyTypeName: MainMenuUIHandler, Assembly-CSharp
         m_MethodName: HandlePlayClick
         m_Mode: 1
         m_Arguments:
@@ -1053,6 +1040,19 @@ MonoBehaviour:
   m_DefaultActionMap: UI
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &632403712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632403705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bb328bb2572df144879749440727b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiDoc: {fileID: 632403707}
 --- !u!1 &756344275
 GameObject:
   m_ObjectHideFlags: 0

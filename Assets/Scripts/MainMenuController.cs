@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 public class MainMenuController : MonoBehaviour
 {
-    [SerializeField] private UIHandler uiHandler;
+    [SerializeField] private MainMenuUIHandler uiHandler;
     [SerializeField] private Transform spawnArea;
     [SerializeField] private Transform destroyArea;
     [SerializeField] private float speed;

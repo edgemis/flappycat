@@ -824,7 +824,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b731c98a30e8a04db67423b049d4777, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiDoc: {fileID: 632403707}
+  hudDoc: {fileID: 632403707}
+  pauseDoc: {fileID: 1662340744}
+  gameOverDoc: {fileID: 1723366960}
 --- !u!1 &715068988
 GameObject:
   m_ObjectHideFlags: 0
@@ -856,8 +858,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pillarPrefab: {fileID: 3151309824595083842, guid: 69700acaa9d99f54cb872e2a2475e826, type: 3}
-  bgObjectPrefabs:
-  - {fileID: 2390610413765416709, guid: bf1eee31bfc0c824f9ae338ccef36629, type: 3}
   spawnArea: {fileID: 1949932459}
   spawnAreaTop: {fileID: 71845231}
   destroyArea: {fileID: 1925185550}
@@ -866,9 +866,7 @@ MonoBehaviour:
   spawnGapVariance: 1
   speed: 5
   speedIncrement: 0.1
-  hudHandler: {fileID: 632403709}
-  gameOverHudHandler: {fileID: 1723366962}
-  pauseHudHandler: {fileID: 1662340743}
+  uiHandler: {fileID: 632403709}
   player: {fileID: 1653166508}
   bgObjects:
   - {fileID: 485733367}
@@ -995,8 +993,8 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1723366962}
-        m_TargetAssemblyTypeName: HUDHandler, Assembly-CSharp
+      - m_Target: {fileID: 632403709}
+        m_TargetAssemblyTypeName: UIHandler, Assembly-CSharp
         m_MethodName: HandlePlayClick
         m_Mode: 1
         m_Arguments:
@@ -1011,8 +1009,8 @@ MonoBehaviour:
     m_ActionName: 'UI/PKey[/Keyboard/p]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1723366962}
-        m_TargetAssemblyTypeName: HUDHandler, Assembly-CSharp
+      - m_Target: {fileID: 632403709}
+        m_TargetAssemblyTypeName: UIHandler, Assembly-CSharp
         m_MethodName: HandleReturnClick
         m_Mode: 1
         m_Arguments:
@@ -1027,9 +1025,9 @@ MonoBehaviour:
     m_ActionName: 'UI/BKey[/Keyboard/b]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 632403709}
-        m_TargetAssemblyTypeName: UIHandler, Assembly-CSharp
-        m_MethodName: HandlePauseClick
+      - m_Target: {fileID: 715068989}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: PauseGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1494,7 +1492,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1662340745}
   - component: {fileID: 1662340744}
-  - component: {fileID: 1662340743}
   m_Layer: 0
   m_Name: PauseUI
   m_TagString: Untagged
@@ -1502,19 +1499,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &1662340743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1662340742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b731c98a30e8a04db67423b049d4777, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  uiDoc: {fileID: 1662340744}
 --- !u!114 &1662340744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1721,7 +1705,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1723366961}
   - component: {fileID: 1723366960}
-  - component: {fileID: 1723366962}
   m_Layer: 0
   m_Name: GameOverUI
   m_TagString: Untagged
@@ -1763,19 +1746,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1723366962
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1723366958}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b731c98a30e8a04db67423b049d4777, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  uiDoc: {fileID: 1723366960}
 --- !u!114 &1888267841 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2390610413765416709, guid: bf1eee31bfc0c824f9ae338ccef36629, type: 3}
