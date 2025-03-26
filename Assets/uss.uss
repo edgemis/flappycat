@@ -14,6 +14,10 @@ Button{
     font-size: 24px;
     opacity: 0.9;
     -unity-font-definition: url(project://database/Assets/Fonts/GloriaHallelujah.ttf);
+
+        translate: 0px 0px;
+        transition-property: background-color translate;
+    transition-duration: 0.5s;
 }
 
 Button:focus{
@@ -22,6 +26,7 @@ Button:focus{
 
 Button:hover, #Return:hover{
         background-color: lightyellow;
+        translate: 0px -2px;
 }
 
 #Return{
