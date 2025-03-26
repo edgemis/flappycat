@@ -16,7 +16,6 @@ public class Pillar : MonoBehaviour
 
     public void Move(Vector2 direction)
     {
-        //transform.Translate(direction);
         body.linearVelocity = direction;
         pot.Move(direction);
     }

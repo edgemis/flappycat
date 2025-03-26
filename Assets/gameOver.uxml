@@ -8,7 +8,7 @@
                 <engine:Label text="High Score:" name="HighScoreLabel" style="font-size: 24px; -unity-font-style: bold; color: rgb(147, 147, 147);" />
                 <engine:Label text="666" name="HighScore" style="font-size: 32px; -unity-font-style: bold; color: rgb(147, 147, 147);" />
             </engine:VisualElement>
-            <engine:Button text="&lt;u&gt;B&lt;/u&gt;ack to Menu" name="Return" style="font-size: 24px; width: 50%; align-items: center; -unity-text-align: middle-center; background-color: rgb(119, 204, 191);" />
+            <engine:Button text="&lt;u&gt;B&lt;/u&gt;ack to Menu" name="Return" style="font-size: 24px; width: 50%; align-items: center; -unity-text-align: middle-center;" />
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

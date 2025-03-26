@@ -6,7 +6,6 @@ using UnityEngine.UIElements;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Pillar pillarPrefab;
-    [SerializeField] private List<BgObject> bgObjectPrefabs;
     [SerializeField] private Transform spawnArea;
     [SerializeField] private Transform spawnAreaTop;
     [SerializeField] private Transform destroyArea;
@@ -61,6 +60,12 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        foreach (var obj in bgObjects)
+        {
+            obj.Move(direction * speed);
+            if (obj.transform.position.x < destroyArea.position.x) obj.transform.position = new Vector2(spawnArea.position.x, obj.transform.position.y);   
+        }
+
         if (over) return;
         if (player.transform.position.x < gameOverArea.position.x)
         {
@@ -95,12 +100,6 @@ public class GameManager : MonoBehaviour
         {
             pillars.Remove(pillar);
             Destroy(pillar.gameObject);
-        }
-
-        foreach (var obj in bgObjects)
-        {
-            obj.Move(direction * speed);
-            if (obj.transform.position.x < destroyArea.position.x) obj.transform.position = new Vector2(spawnArea.position.x, obj.transform.position.y);   
         }
     }
 
