@@ -4,8 +4,8 @@ using Unity.Properties;
 
 public class GameData
 {
-    [CreateProperty]
-    public string Name { get; set; }
+    // [CreateProperty]
+    // public string Name { get; set; }
     [CreateProperty]
     public int Score { get; set; }    
     [CreateProperty]

@@ -11,12 +11,15 @@ public class MainMenuUIHandler : MonoBehaviour
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
 
-    public void InitMainMenu()
+    public void InitMainMenu(float highScore)
     {
         Button playButton = uiDoc.rootVisualElement.Q<Button>("Play");
         playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
         playButton.RegisterCallback<KeyDownEvent>(e => {if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});  
         playButton.Focus();   
+
+        Label scoreLabel = uiDoc.rootVisualElement.Q<Label>("HighScore");
+        scoreLabel.text = "High Score: "+ highScore;
     }
         
     public void HandlePlayClick()

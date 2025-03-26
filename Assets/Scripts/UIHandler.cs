@@ -4,6 +4,7 @@ using Unity.Properties;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class UIHandler : MonoBehaviour
 {
@@ -84,17 +85,29 @@ public class UIHandler : MonoBehaviour
     private void PauseGame()
     {
         pauseDoc.rootVisualElement.visible = true;
+        var button = hudDoc.rootVisualElement.Q<Button>("Pause");
+        button.text = "Un<u>pause</u>";
     }
 
     private void ResumeGame()
     {
         pauseDoc.rootVisualElement.visible = false;
+        var button = hudDoc.rootVisualElement.Q<Button>("Pause");
+        button.text = "<u>Pause</u>";
     }
     
     private void GameOver()
     {
         gameOverDoc.rootVisualElement.visible = true;
         hudDoc.rootVisualElement.Q<Button>("Pause").visible = false;
+        StartCoroutine(DisableButtons(new List<Button>{gameOverDoc.rootVisualElement.Q<Button>("Play"), gameOverDoc.rootVisualElement.Q<Button>("Return")}, 0.5f));
+    }
+
+    private IEnumerator DisableButtons(List<Button> buttons, float duration)
+    {
+        foreach (var button in buttons) button.SetEnabled(false);
+        yield return new WaitForSeconds(duration);
+        foreach (var button in buttons) button.SetEnabled(true);
     }
   
     public void HandlePlayClick()
@@ -107,9 +120,6 @@ public class UIHandler : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy) return;
         GameManager.Instance.PauseGame();
-        var button = hudDoc.rootVisualElement.Q<Button>("Pause");
-        if (data.State == GameState.Paused) button.text = "Un<u>pause</u>";
-        else button.text = "<u>Pause</u>";
     }
 
     public void HandleReturnClick()

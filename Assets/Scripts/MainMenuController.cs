@@ -16,7 +16,7 @@ public class MainMenuController : MonoBehaviour
 
     private void Awake()
     {
-       uiHandler.InitMainMenu();                
+       uiHandler.InitMainMenu(PlayerPrefs.GetInt("high_score"));               
     }
 
     void Update()
