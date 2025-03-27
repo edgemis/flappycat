@@ -14,6 +14,7 @@ public class UIHandler : MonoBehaviour
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
     private GameData data;
+    private GameState prevState;
 
     public void InitUIs(GameData data)
     {
@@ -44,7 +45,15 @@ public class UIHandler : MonoBehaviour
         };
         timeBinding.sourceToUiConverters.AddConverter((ref float t) => ((int)t).ToString() + " s");
         timeLabel.SetBinding(nameof(Label.text), timeBinding);
-        
+
+        Label howToLabel = hudDoc.rootVisualElement.Q<Label>("HowTo");
+        StartCoroutine(Hide(howToLabel, 3));
+    }
+
+    private IEnumerator Hide(Label label, float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        label.visible = false;
     }
 
     private void InitGameOver()
@@ -82,21 +91,21 @@ public class UIHandler : MonoBehaviour
         });
     }
 
-    private void PauseGame()
+    private void ShowPauseUI()
     {
         pauseDoc.rootVisualElement.visible = true;
         var button = hudDoc.rootVisualElement.Q<Button>("Pause");
         button.text = "Un<u>pause</u>";
     }
 
-    private void ResumeGame()
+    private void HidePauseUI()
     {
         pauseDoc.rootVisualElement.visible = false;
         var button = hudDoc.rootVisualElement.Q<Button>("Pause");
         button.text = "<u>Pause</u>";
     }
     
-    private void GameOver()
+    private void ShowGameOverUI()
     {
         gameOverDoc.rootVisualElement.visible = true;
         hudDoc.rootVisualElement.Q<Button>("Pause").visible = false;
@@ -130,9 +139,12 @@ public class UIHandler : MonoBehaviour
 
     private void Update()
     {
-        if (data.State == GameState.Paused) PauseGame();
-        else if (data.State == GameState.GameOver) GameOver();
-        else if (data.State == GameState.InGame) ResumeGame();
+        if (data.State != prevState)
+        {
+            if (data.State == GameState.Paused) ShowPauseUI();
+            else if (data.State == GameState.GameOver) ShowGameOverUI();
+            else if (data.State == GameState.InGame) HidePauseUI();
+        }
+        prevState = data.State;
     }
-
 }

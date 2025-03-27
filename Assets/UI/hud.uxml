@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/uss.uss?fileID=7433441132597879392&amp;guid=78c07a9c7c6d90448ab281cc5f2410bb&amp;type=3#uss" />
+    <Style src="project://database/Assets/UI/uss.uss?fileID=7433441132597879392&amp;guid=78c07a9c7c6d90448ab281cc5f2410bb&amp;type=3#uss" />
     <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
         <ui:VisualElement name="VisualElement" style="flex-grow: 1; position: absolute; top: auto; left: 22px; bottom: 22px;">
             <ui:Button text="&lt;u&gt;Pause&lt;/u&gt;" name="Pause" />
@@ -12,5 +12,6 @@
             <ui:Label text="Time:" name="TimeLabel" />
             <ui:Label text="Label" name="Time" />
         </ui:VisualElement>
+        <ui:Label text="Touch screen to &lt;u&gt;J&lt;/u&gt;ump!&#10;" name="HowTo" style="width: 45px; -unity-text-align: upper-center; left: 50%; right: 50%; top: 25%; font-size: 24px; color: rgb(0, 0, 0); -unity-text-outline-width: 0;" />
     </ui:VisualElement>
 </ui:UXML>
