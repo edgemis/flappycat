@@ -24,7 +24,7 @@ Button:focus{
         border-color: white;
 }
 
-Button:hover, #Return:hover{
+Button:hover, #Return:hover, #Quit:hover{
         background-color: lightyellow;
         translate: 0px -2px;
 }
@@ -35,4 +35,8 @@ Button:hover, #Return:hover{
 
 #HighScore, #HighScoreLabel{
         color: rgb(168, 168, 168);
+}
+
+#Quit{
+        background-color: rgb(255, 108, 0);
 }

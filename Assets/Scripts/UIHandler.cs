@@ -81,7 +81,7 @@ public class UIHandler : MonoBehaviour
     private void InitPause()
     {
         pauseDoc.gameObject.SetActive(true);
-        gameOverDoc.rootVisualElement.visible = false;
+        pauseDoc.rootVisualElement.visible = false;
         pauseDoc.rootVisualElement.dataSource = data;
         Label scoreLabel = pauseDoc.rootVisualElement.Q<Label>("HighScore");
         scoreLabel.SetBinding(nameof(Label.text), new DataBinding
@@ -89,6 +89,11 @@ public class UIHandler : MonoBehaviour
             dataSourcePath = new PropertyPath(nameof(GameData.HighScore)),
             bindingMode = BindingMode.ToTarget
         });
+
+        Button quitButton = pauseDoc.rootVisualElement.Q<Button>("Quit");
+        quitButton.RegisterCallback<ClickEvent>(e => {HandleQuitClick();});
+        quitButton.RegisterCallback<KeyDownEvent>(e => { if (confirmKeys.Contains(e.keyCode)) HandleReturnClick();});
+
     }
 
     private void ShowPauseUI()
@@ -107,6 +112,7 @@ public class UIHandler : MonoBehaviour
     
     private void ShowGameOverUI()
     {
+        HidePauseUI();
         gameOverDoc.rootVisualElement.visible = true;
         hudDoc.rootVisualElement.Q<Button>("Pause").visible = false;
         StartCoroutine(DisableButtons(new List<Button>{gameOverDoc.rootVisualElement.Q<Button>("Play"), gameOverDoc.rootVisualElement.Q<Button>("Return")}, 0.5f));
@@ -121,20 +127,26 @@ public class UIHandler : MonoBehaviour
   
     public void HandlePlayClick()
     {
-        if (!gameObject.activeInHierarchy) return;
+        if (!gameOverDoc.rootVisualElement.Q<Button>("Play").visible) return;
         SceneManager.LoadScene("Game");
     }
 
     private void HandlePauseClick()
     {
-        if (!gameObject.activeInHierarchy) return;
+        if (!hudDoc.rootVisualElement.Q<Button>("Pause").visible) return;
         GameManager.Instance.PauseGame();
     }
 
     public void HandleReturnClick()
     {
-        if (!gameObject.activeInHierarchy) return;
+        if (!gameOverDoc.rootVisualElement.Q<Button>("Return").visible) return;
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void HandleQuitClick()
+    {
+        if (!pauseDoc.rootVisualElement.Q<Button>("Quit").visible) return;
+        GameManager.Instance.GameOver();
     }
 
     private void Update()

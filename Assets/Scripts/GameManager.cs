@@ -97,7 +97,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void GameOver()
+    public void GameOver()
     {
         gameData.State = GameState.GameOver;
         player.Meow();
@@ -107,6 +107,7 @@ public class GameManager : MonoBehaviour
             gameData.HighScore = gameData.Score;
             PlayerPrefs.SetInt("high_score", gameData.HighScore);
         }
+        Time.timeScale = 1;
     }
 
     public void AddScore(int points)
