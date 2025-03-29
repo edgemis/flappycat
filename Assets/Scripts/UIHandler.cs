@@ -16,12 +16,22 @@ public class UIHandler : MonoBehaviour
     private GameData data;
     private GameState prevState;
 
+    private InputAction playAction;
+    private InputAction backAction;
+    private InputAction pauseAction;
+    private InputAction quitAction;
+
     public void InitUIs(GameData data)
     {
         this.data = data;
         InitGame();
         InitGameOver();
         InitPause();
+
+        playAction = InputSystem.actions.FindAction("Play");
+        backAction = InputSystem.actions.FindAction("Back");
+        pauseAction = InputSystem.actions.FindAction("Pause");
+        quitAction = InputSystem.actions.FindAction("Quit");
     }
 
     public void InitGame()
@@ -151,6 +161,11 @@ public class UIHandler : MonoBehaviour
 
     private void Update()
     {
+        if (playAction.triggered) HandlePlayClick();
+        if (backAction.triggered) HandleReturnClick();
+        if (pauseAction.triggered) HandlePauseClick();
+        if (quitAction.triggered) HandleQuitClick();
+
         if (data.State != prevState)
         {
             if (data.State == GameState.Paused) ShowPauseUI();

@@ -4,12 +4,19 @@ using Unity.Properties;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using System;
 
 public class MainMenuUIHandler : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDoc;
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
+    private InputAction playAction;
+
+    private void Start()
+    {
+        playAction = InputSystem.actions.FindAction("Play");  
+    }
 
     public void InitMainMenu(float highScore)
     {
@@ -25,5 +32,10 @@ public class MainMenuUIHandler : MonoBehaviour
     public void HandlePlayClick()
     {
         SceneManager.LoadScene("Game");
+    }
+
+    private void Update()
+    {
+        if (playAction.triggered) HandlePlayClick();
     }
 }
