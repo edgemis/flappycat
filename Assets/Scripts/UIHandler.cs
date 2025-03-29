@@ -11,6 +11,7 @@ public class UIHandler : MonoBehaviour
     [SerializeField] private UIDocument hudDoc;
     [SerializeField] private UIDocument pauseDoc;
     [SerializeField] private UIDocument gameOverDoc;
+    [SerializeField] private AudioSource audioSource; 
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
     private GameData data;
@@ -138,24 +139,28 @@ public class UIHandler : MonoBehaviour
     public void HandlePlayClick()
     {
         if (!gameOverDoc.rootVisualElement.Q<Button>("Play").visible) return;
+        audioSource.Play();
         SceneManager.LoadScene("Game");
     }
 
     private void HandlePauseClick()
     {
         if (!hudDoc.rootVisualElement.Q<Button>("Pause").visible) return;
+        audioSource.Play();
         GameManager.Instance.PauseGame();
     }
 
     public void HandleReturnClick()
     {
         if (!gameOverDoc.rootVisualElement.Q<Button>("Return").visible) return;
+        audioSource.Play();
         SceneManager.LoadScene("MainMenu");
     }
 
     public void HandleQuitClick()
     {
         if (!pauseDoc.rootVisualElement.Q<Button>("Quit").visible) return;
+        audioSource.Play();
         GameManager.Instance.GameOver();
     }
 
