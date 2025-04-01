@@ -4,11 +4,11 @@
         <ui:VisualElement name="PauseContainer">
             <ui:Button text="&lt;u&gt;Pause&lt;/u&gt;" name="Pause" />
         </ui:VisualElement>
-        <ui:VisualElement name="ScoreContainer">
+        <ui:VisualElement name="ScoreContainer" class="StatusContainer">
             <ui:Label text="Score:" name="ScoreLabel" />
             <ui:Label text="Label" name="Score" />
         </ui:VisualElement>
-        <ui:VisualElement name="TimeContainer">
+        <ui:VisualElement name="TimeContainer" class="StatusContainer">
             <ui:Label text="Time:" name="TimeLabel" />
             <ui:Label text="Label" name="Time" />
         </ui:VisualElement>

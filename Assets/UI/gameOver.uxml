@@ -1,7 +1,7 @@
 <engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/uss.uss?fileID=7433441132597879392&amp;guid=78c07a9c7c6d90448ab281cc5f2410bb&amp;type=3#uss" />
     <engine:VisualElement name="GameOverHud">
-        <engine:VisualElement name="GameOverContainer">
+        <engine:VisualElement name="GameOverContainer" class="Container">
             <engine:Label text="Game Over!!!" name="GameOverText" class="BigText"/>
             <engine:Button text="&lt;u&gt;P&lt;/u&gt;lay Again!" name="Play" />
             <engine:VisualElement name="HighScoreContainer">

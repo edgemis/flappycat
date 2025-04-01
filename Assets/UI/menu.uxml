@@ -1,7 +1,7 @@
 <engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/uss.uss?fileID=7433441132597879392&amp;guid=78c07a9c7c6d90448ab281cc5f2410bb&amp;type=3#uss" />
     <engine:VisualElement name="VisualElement">
-        <engine:VisualElement name="InnerContainer">
+        <engine:VisualElement name="MainContainer" class="Container">
             <engine:VisualElement name="Cat"/>
             <engine:Button text="&lt;u&gt;P&lt;/u&gt;lay!" name="MainPlay" />
             <engine:Label text="666" name="HighScore" class="HighScore"/>

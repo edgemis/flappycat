@@ -1,3 +1,7 @@
+.{
+        -unity-text-align: middle-center; 
+}
+
 Label {
     color: yellow;
     -unity-font-style: bold;
@@ -23,27 +27,24 @@ Button:focus {
     border-color: white;
 }
 
-Button:hover {
+Button:hover, #Return:hover, #Quit:hover{
     background-color: lightyellow;
     translate: 0 -2px;
 }
 
 .HighScore{
         color:  rgb(147, 147, 147);
-        -unity-text-align: middle-center; 
         font-size: 36px; 
         flex-shrink: 2;
         -unity-font-style: bold;
 }
 
-#Return:hover {
-    background-color: lightyellow;
-    translate: 0 -2px;
-}
-
-#Quit:hover {
-    background-color: lightyellow;
-    translate: 0 -2px;
+.BigText{
+        color: black;
+        font-size: 64px; 
+        -unity-font-style: bold-and-italic; 
+        -unity-text-outline-width: 2px; 
+        text-shadow: 24px 24px 24px rgba(0, 0, 0, 0.6); 
 }
 
 #Return {
@@ -51,21 +52,10 @@ Button:hover {
     font-size: 24px; 
     width: 50%; 
     align-items: center; 
-    -unity-text-align: middle-center;
 }
-
 
 #Quit {
     background-color: rgb(255, 108, 0);
-}
-
-#Container {
-    flex-grow: 1;
-    background-color: rgba(100, 155, 161, 0);
-    background-image: none;
-    -unity-background-image-tint-color: rgba(255, 255, 255, 0.28);
-    -unity-background-scale-mode: scale-to-fit;
-    background-repeat: round no-repeat;
 }
 
 #Cat {
@@ -79,19 +69,20 @@ Button:hover {
     flex-shrink: 4;
 }
 
-#InnerContainer{
+.Container{
         flex-grow: 1; 
+        width: 100%; 
+        align-items: center; 
+        align-content: auto; 
+        justify-content: space-evenly; 
+        margin-top: 10%;  
+}
+
+#MainContainer{
         width: 50%; 
         align-items: stretch; 
         position: relative; left: 25%; right: 25%; 
-        align-content: auto; 
-        -unity-text-align: middle-left; 
-        background-color: rgba(65, 128, 152, 0); 
-        opacity: 1; 
-        justify-content: space-between; 
-        align-self: stretch; 
         flex-direction: column; 
-        height: 90%; 
         margin-top: 10%; 
         margin-bottom: 10%;
 }
@@ -106,84 +97,62 @@ Button:hover {
         width: 75%;
 }
 
-
 #Hud{
         flex-grow: 1;
 }
 
 #PauseContainer{
          flex-grow: 1; 
-         position: absolute; top: auto; left: 22px; bottom: 22px;
+         position: absolute; 
+         top: auto; left: 22px; bottom: 22px;
 }
 
-
-
-#ScoreContainer{
+.StatusContainer{
         flex-grow: 1; 
         -unity-text-outline-width: 2px; 
         -unity-text-outline-color: rgb(0, 0, 0); font-size: 32px; 
         text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); 
-        -unity-text-align: upper-center; 
-        align-items: center; 
-        flex-direction: row; top: 46px; position: absolute; 
-        justify-content: center; 
-        align-self: flex-start; width: 332px; 
-        background-color: rgba(138, 200, 255, 0); left: 0;
-}
-
-#TimeContainer{
-        flex-grow: 1; 
-        -unity-text-outline-width: 2px; 
-        -unity-text-outline-color: rgb(0, 0, 0); font-size: 32px; 
-        text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); 
-        -unity-text-align: upper-center; align-items: center; 
         flex-direction: row; top: 46px; position: absolute; 
         justify-content: center; 
         align-self: flex-start; width: 330px; 
-        background-color: rgba(138, 200, 255, 0); left: auto; right: 0;
+         background-color: rgba(138, 200, 255, 0); 
+        align-items: center; 
+}
+
+#ScoreContainer{
+        left: 0;
+}
+
+#TimeContainer{
+        right: 0;
 }
 
 #HowTo{
         width: 45px; 
-        -unity-text-align: upper-center; left: 50%; right: 50%; top: 25%; 
+        left: 50%; right: 50%; top: 25%; 
         font-size: 24px; color: rgb(0, 0, 0); 
         -unity-text-outline-width: 0;
 }
 
-
-
 #PauseHud{
         flex-grow: 1; 
         background-color: rgba(75, 75, 75, 0.36); 
-        text-shadow: 0 0 0 rgb(0, 0, 0); 
-        -unity-text-outline-color: rgba(0, 0, 0, 0);
 }
 
 #PausedText{
          -unity-text-outline-color: rgb(226, 241, 83); 
-         text-shadow: 24px 24px 24px rgba(0, 0, 0, 0.6); 
 }
 
 #QuitContainer{
         flex-grow: 1; 
-        position: absolute; top: auto; right: 22px; bottom: 22px;
-}
-
-#PausedContainer{
-        flex-grow: 1; 
-        width: 100%; 
-        align-items: center; 
-        align-content: auto; 
-        -unity-text-align: middle-left; 
-        background-color: rgba(65, 128, 152, 0); opacity: 1; 
-        justify-content: space-evenly; 
-        margin-top: 10%;
+        position: absolute; 
+        top: auto; right: 22px; bottom: 22px;
 }
 
 #HighScoreContainer{
          flex-grow: 1; 
-         -unity-text-align: middle-center; 
-         flex-direction: row; align-content: center; 
+         flex-direction: row; 
+         align-content: center; 
          align-self: center; 
          height: 20%; 
          max-height: 20%;
@@ -191,30 +160,16 @@ Button:hover {
 
 #GameOverText{
         -unity-text-outline-color: rgb(241, 83, 83); 
-        text-shadow: 24px 24px 24px rgba(0, 0, 0, 0.6); 
-}
-
-.BigText{
-        color: black;
-        -unity-text-align: middle-center; 
-        font-size: 64px; 
-        -unity-font-style: bold-and-italic; 
-        -unity-text-outline-width: 2px; 
 }
 
 #GameOverHud{
         flex-grow: 1; 
         background-color: rgba(130, 0, 15, 0.36); 
-        text-shadow: 0 0 0 rgb(0, 0, 0); 
-        -unity-text-outline-color: rgba(0, 0, 0, 0);
-
 }
 
 #GameOverContainer{
-        flex-grow: 1; width: 50%; 
-        align-items: center; position: relative; left: 25%; right: 25%; 
-        align-content: auto; 
-        -unity-text-align: middle-left; 
+        width: 50%; 
+        position: relative; 
+        left: 25%; right: 25%; 
         background-color: rgba(65, 128, 152, 0); opacity: 1; 
-        justify-content: space-evenly; margin-top: 10%;
 }
