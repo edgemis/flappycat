@@ -20,7 +20,7 @@ public class MainMenuUIHandler : MonoBehaviour
 
     public void InitMainMenu(float highScore)
     {
-        Button playButton = uiDoc.rootVisualElement.Q<Button>("Play");
+        Button playButton = uiDoc.rootVisualElement.Q<Button>("MainPlay");
         playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
         playButton.RegisterCallback<KeyDownEvent>(e => {if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});  
         playButton.Focus();   

@@ -1,42 +1,220 @@
-Label{
+Label {
     color: yellow;
     -unity-font-style: bold;
     -unity-text-outline-width: 3px;
     -unity-text-outline-color: black;
-    -unity-font-definition: url(project://database/Assets/Fonts/GloriaHallelujah.ttf);
+    -unity-font-definition: url("project://database/Assets/Fonts/GloriaHallelujah.ttf?fileID=12800000&guid=d0260ab158cc80449b522ca8c81016be&type=3#GloriaHallelujah");
 }
 
-Button{
+Button {
     border-width: 3px;
     border-color: black;
     border-radius: 8px;
     background-color: yellow;
     font-size: 24px;
     opacity: 0.9;
-    -unity-font-definition: url(project://database/Assets/Fonts/GloriaHallelujah.ttf);
-
-        translate: 0px 0px;
-        transition-property: background-color translate;
+    -unity-font-definition: url("project://database/Assets/Fonts/GloriaHallelujah.ttf?fileID=12800000&guid=d0260ab158cc80449b522ca8c81016be&type=3#GloriaHallelujah");
+    translate: 0 0;
+    transition-property: background-color translate;
     transition-duration: 0.5s;
 }
 
-Button:focus{
-        border-color: white;
+Button:focus {
+    border-color: white;
 }
 
-Button:hover, #Return:hover, #Quit:hover{
-        background-color: lightyellow;
-        translate: 0px -2px;
+Button:hover {
+    background-color: lightyellow;
+    translate: 0 -2px;
 }
 
-#Return{
-        background-color: rgb(119, 204, 191);
+.HighScore{
+        color:  rgb(147, 147, 147);
+        -unity-text-align: middle-center; 
+        font-size: 36px; 
+        flex-shrink: 2;
+        -unity-font-style: bold;
 }
 
-#HighScore, #HighScoreLabel{
-        color: rgb(168, 168, 168);
+#Return:hover {
+    background-color: lightyellow;
+    translate: 0 -2px;
 }
 
-#Quit{
-        background-color: rgb(255, 108, 0);
+#Quit:hover {
+    background-color: lightyellow;
+    translate: 0 -2px;
+}
+
+#Return {
+    background-color: rgb(119, 204, 191);
+    font-size: 24px; 
+    width: 50%; 
+    align-items: center; 
+    -unity-text-align: middle-center;
+}
+
+
+#Quit {
+    background-color: rgb(255, 108, 0);
+}
+
+#Container {
+    flex-grow: 1;
+    background-color: rgba(100, 155, 161, 0);
+    background-image: none;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.28);
+    -unity-background-scale-mode: scale-to-fit;
+    background-repeat: round no-repeat;
+}
+
+#Cat {
+    flex-grow: 1;
+    background-image: url("project://database/Assets/Sprites/cat2.png?fileID=2800000&guid=3fdca99f1bd76d444ac00059598c3b64&type=3#cat2");
+    height: 600px;
+    background-size: 100% 100%;
+    -unity-background-scale-mode: scale-to-fit;
+    font-size: 140px;
+    flex-basis: auto;
+    flex-shrink: 4;
+}
+
+#InnerContainer{
+        flex-grow: 1; 
+        width: 50%; 
+        align-items: stretch; 
+        position: relative; left: 25%; right: 25%; 
+        align-content: auto; 
+        -unity-text-align: middle-left; 
+        background-color: rgba(65, 128, 152, 0); 
+        opacity: 1; 
+        justify-content: space-between; 
+        align-self: stretch; 
+        flex-direction: column; 
+        height: 90%; 
+        margin-top: 10%; 
+        margin-bottom: 10%;
+}
+
+#MainPlay{
+        font-size: 56px; 
+        flex-shrink: 2;
+}
+
+#Play{
+        font-size: 32px; 
+        width: 75%;
+}
+
+
+#Hud{
+        flex-grow: 1;
+}
+
+#PauseContainer{
+         flex-grow: 1; 
+         position: absolute; top: auto; left: 22px; bottom: 22px;
+}
+
+
+
+#ScoreContainer{
+        flex-grow: 1; 
+        -unity-text-outline-width: 2px; 
+        -unity-text-outline-color: rgb(0, 0, 0); font-size: 32px; 
+        text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); 
+        -unity-text-align: upper-center; 
+        align-items: center; 
+        flex-direction: row; top: 46px; position: absolute; 
+        justify-content: center; 
+        align-self: flex-start; width: 332px; 
+        background-color: rgba(138, 200, 255, 0); left: 0;
+}
+
+#TimeContainer{
+        flex-grow: 1; 
+        -unity-text-outline-width: 2px; 
+        -unity-text-outline-color: rgb(0, 0, 0); font-size: 32px; 
+        text-shadow: 20px 20px 0 rgba(0, 0, 0, 0.54); 
+        -unity-text-align: upper-center; align-items: center; 
+        flex-direction: row; top: 46px; position: absolute; 
+        justify-content: center; 
+        align-self: flex-start; width: 330px; 
+        background-color: rgba(138, 200, 255, 0); left: auto; right: 0;
+}
+
+#HowTo{
+        width: 45px; 
+        -unity-text-align: upper-center; left: 50%; right: 50%; top: 25%; 
+        font-size: 24px; color: rgb(0, 0, 0); 
+        -unity-text-outline-width: 0;
+}
+
+
+
+#PauseHud{
+        flex-grow: 1; 
+        background-color: rgba(75, 75, 75, 0.36); 
+        text-shadow: 0 0 0 rgb(0, 0, 0); 
+        -unity-text-outline-color: rgba(0, 0, 0, 0);
+}
+
+#PausedText{
+         -unity-text-outline-color: rgb(226, 241, 83); 
+         text-shadow: 24px 24px 24px rgba(0, 0, 0, 0.6); 
+}
+
+#QuitContainer{
+        flex-grow: 1; 
+        position: absolute; top: auto; right: 22px; bottom: 22px;
+}
+
+#PausedContainer{
+        flex-grow: 1; 
+        width: 100%; 
+        align-items: center; 
+        align-content: auto; 
+        -unity-text-align: middle-left; 
+        background-color: rgba(65, 128, 152, 0); opacity: 1; 
+        justify-content: space-evenly; 
+        margin-top: 10%;
+}
+
+#HighScoreContainer{
+         flex-grow: 1; 
+         -unity-text-align: middle-center; 
+         flex-direction: row; align-content: center; 
+         align-self: center; 
+         height: 20%; 
+         max-height: 20%;
+}
+
+#GameOverText{
+        -unity-text-outline-color: rgb(241, 83, 83); 
+        text-shadow: 24px 24px 24px rgba(0, 0, 0, 0.6); 
+}
+
+.BigText{
+        color: black;
+        -unity-text-align: middle-center; 
+        font-size: 64px; 
+        -unity-font-style: bold-and-italic; 
+        -unity-text-outline-width: 2px; 
+}
+
+#GameOverHud{
+        flex-grow: 1; 
+        background-color: rgba(130, 0, 15, 0.36); 
+        text-shadow: 0 0 0 rgb(0, 0, 0); 
+        -unity-text-outline-color: rgba(0, 0, 0, 0);
+
+}
+
+#GameOverContainer{
+        flex-grow: 1; width: 50%; 
+        align-items: center; position: relative; left: 25%; right: 25%; 
+        align-content: auto; 
+        -unity-text-align: middle-left; 
+        background-color: rgba(65, 128, 152, 0); opacity: 1; 
+        justify-content: space-evenly; margin-top: 10%;
 }
