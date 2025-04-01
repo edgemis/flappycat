@@ -9,7 +9,6 @@ using System;
 public class MainMenuUIHandler : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDoc;
-    [SerializeField] private AudioSource audioSource; 
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
     private InputAction playAction;
@@ -32,7 +31,7 @@ public class MainMenuUIHandler : MonoBehaviour
         
     public void HandlePlayClick()
     {
-        audioSource.Play();
+        AudioPlayer.Instance.Play();
         SceneManager.LoadScene("Game");
     }
 
