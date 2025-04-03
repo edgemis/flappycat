@@ -25,7 +25,6 @@ public class UIHandler : MonoBehaviour
     [SerializeField] private UIDocument pauseDoc;
     [SerializeField] private UIDocument gameOverDoc;
 
-    private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
     private GameData data;
     private GameState prevState;    
     
@@ -57,7 +56,7 @@ public class UIHandler : MonoBehaviour
         hudDoc.gameObject.SetActive(true);
         pauseButton = hudDoc.rootVisualElement.Q<Button>(BUTTON_PAUSE);
         pauseButton.RegisterCallback<ClickEvent>(e => {HandlePauseClick();});
-        pauseButton.RegisterCallback<KeyDownEvent>(e => {  if (e.keyCode == KeyCode.Return)  HandlePauseClick();}); // don't register space button as it conflcits with jumping
+        pauseButton.RegisterCallback<NavigationSubmitEvent>(e => {HandlePauseClick();});
 
         hudDoc.rootVisualElement.dataSource = data;
         Label scoreLabel = hudDoc.rootVisualElement.Q<Label>(LABEL_SCORE);
@@ -90,11 +89,11 @@ public class UIHandler : MonoBehaviour
         gameOverDoc.rootVisualElement.visible = false;
         playButton = gameOverDoc.rootVisualElement.Q<Button>(BUTTON_PLAY);
         playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
-        playButton.RegisterCallback<KeyDownEvent>(e => {  if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});
+        playButton.RegisterCallback<NavigationSubmitEvent>(e => {HandlePlayClick();});
 
         returnButton = gameOverDoc.rootVisualElement.Q<Button>(BUTTON_RETURN);
         returnButton.RegisterCallback<ClickEvent>(e => {HandleReturnClick();});
-        returnButton.RegisterCallback<KeyDownEvent>(e => { if (confirmKeys.Contains(e.keyCode)) HandleReturnClick();});
+        returnButton.RegisterCallback<NavigationSubmitEvent>(e => {HandleReturnClick();});
 
         gameOverDoc.rootVisualElement.dataSource = data;
         Label scoreLabel = gameOverDoc.rootVisualElement.Q<Label>(LABEL_HIGHSCORE);
@@ -119,8 +118,7 @@ public class UIHandler : MonoBehaviour
 
         quitButton = pauseDoc.rootVisualElement.Q<Button>(BUTTON_QUIT);
         quitButton.RegisterCallback<ClickEvent>(e => {HandleQuitClick();});
-        quitButton.RegisterCallback<KeyDownEvent>(e => { if (confirmKeys.Contains(e.keyCode)) HandleQuitClick();});
-
+        quitButton.RegisterCallback<NavigationSubmitEvent>(e => {HandleQuitClick();});
     }
 
     private void ShowPauseUI()
@@ -133,6 +131,7 @@ public class UIHandler : MonoBehaviour
     {
         pauseDoc.rootVisualElement.visible = false;
         pauseButton.text = TEXT_PAUSE;
+        playButton.Focus(); // force focus away from pause button
     }
     
     private void ShowGameOverUI()

@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
+using Unity.VisualScripting;
 
 public class MainMenuUIHandler : MonoBehaviour
 {
@@ -14,7 +15,6 @@ public class MainMenuUIHandler : MonoBehaviour
 
     [SerializeField] private UIDocument uiDoc;
 
-    private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
     private InputAction playAction;
 
     private void Start()
@@ -26,7 +26,8 @@ public class MainMenuUIHandler : MonoBehaviour
     {
         Button playButton = uiDoc.rootVisualElement.Q<Button>(BUTTON_PLAY);
         playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
-        playButton.RegisterCallback<KeyDownEvent>(e => {if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});  
+        playButton.RegisterCallback<NavigationSubmitEvent>(e => {HandlePlayClick();});
+
         playButton.Focus();   
 
         Label scoreLabel = uiDoc.rootVisualElement.Q<Label>(LABEL_HIGHSCORE);
