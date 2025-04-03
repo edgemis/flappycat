@@ -8,13 +8,31 @@ using System.Collections;
 
 public class UIHandler : MonoBehaviour
 {
+    private const string BUTTON_PLAY = "Play";
+    private const string BUTTON_PAUSE = "Pause";
+    private const string BUTTON_RETURN = "Return";
+    private const string BUTTON_QUIT = "Quit";
+    private const string LABEL_HIGHSCORE = "HighScore";
+    private const string LABEL_SCORE = "Score";
+    private const string LABEL_TIME = "Time";
+    private const string LABEL_HOWTO = "HowTo";
+    private const string TEXT_PAUSE = "<u>Pause</u>";
+    private const string TEXT_UNPAUSE = "Un<u>pause</u>";
+    private const float HOWTO_DURATION = 3;
+    private const float DISABLE_DURATION = 0.5f;
+
     [SerializeField] private UIDocument hudDoc;
     [SerializeField] private UIDocument pauseDoc;
     [SerializeField] private UIDocument gameOverDoc;
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
     private GameData data;
-    private GameState prevState;
+    private GameState prevState;    
+    
+    private Button playButton;
+    private Button pauseButton;
+    private Button returnButton;
+    private Button quitButton;
 
     private InputAction playAction;
     private InputAction backAction;
@@ -28,27 +46,27 @@ public class UIHandler : MonoBehaviour
         InitGameOver();
         InitPause();
 
-        playAction = InputSystem.actions.FindAction("Play");
-        backAction = InputSystem.actions.FindAction("Back");
-        pauseAction = InputSystem.actions.FindAction("Pause");
-        quitAction = InputSystem.actions.FindAction("Quit");
+        playAction = InputSystem.actions.FindAction(Constants.Actions.PLAY);
+        backAction = InputSystem.actions.FindAction(Constants.Actions.BACK);
+        pauseAction = InputSystem.actions.FindAction(Constants.Actions.PAUSE);
+        quitAction = InputSystem.actions.FindAction(Constants.Actions.QUIT);
     }
 
     public void InitGame()
     {
         hudDoc.gameObject.SetActive(true);
-        Button pauseButton = hudDoc.rootVisualElement.Q<Button>("Pause");
+        pauseButton = hudDoc.rootVisualElement.Q<Button>(BUTTON_PAUSE);
         pauseButton.RegisterCallback<ClickEvent>(e => {HandlePauseClick();});
-        pauseButton.RegisterCallback<KeyDownEvent>(e => {  if (e.keyCode == KeyCode.Return)  HandlePauseClick();});
+        pauseButton.RegisterCallback<KeyDownEvent>(e => {  if (e.keyCode == KeyCode.Return)  HandlePauseClick();}); // don't register space button as it conflcits with jumping
 
         hudDoc.rootVisualElement.dataSource = data;
-        Label scoreLabel = hudDoc.rootVisualElement.Q<Label>("Score");
+        Label scoreLabel = hudDoc.rootVisualElement.Q<Label>(LABEL_SCORE);
         scoreLabel.SetBinding(nameof(Label.text), new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(GameData.Score)),
             bindingMode = BindingMode.ToTarget
         });
-        Label timeLabel = hudDoc.rootVisualElement.Q<Label>("Time");
+        Label timeLabel = hudDoc.rootVisualElement.Q<Label>(LABEL_TIME);
         var timeBinding = new DataBinding{
             dataSourcePath = new PropertyPath(nameof(GameData.Time)),
             bindingMode = BindingMode.ToTarget
@@ -56,8 +74,8 @@ public class UIHandler : MonoBehaviour
         timeBinding.sourceToUiConverters.AddConverter((ref float t) => ((int)t).ToString() + " s");
         timeLabel.SetBinding(nameof(Label.text), timeBinding);
 
-        Label howToLabel = hudDoc.rootVisualElement.Q<Label>("HowTo");
-        StartCoroutine(Hide(howToLabel, 3));
+        Label howToLabel = hudDoc.rootVisualElement.Q<Label>(LABEL_HOWTO);
+        StartCoroutine(Hide(howToLabel, HOWTO_DURATION));
     }
 
     private IEnumerator Hide(Label label, float duration)
@@ -70,17 +88,16 @@ public class UIHandler : MonoBehaviour
     {
         gameOverDoc.gameObject.SetActive(true);
         gameOverDoc.rootVisualElement.visible = false;
-        Button playButton = gameOverDoc.rootVisualElement.Q<Button>("Play");
+        playButton = gameOverDoc.rootVisualElement.Q<Button>(BUTTON_PLAY);
         playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
         playButton.RegisterCallback<KeyDownEvent>(e => {  if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});
-        playButton.Focus(); 
 
-        Button returnButton = gameOverDoc.rootVisualElement.Q<Button>("Return");
+        returnButton = gameOverDoc.rootVisualElement.Q<Button>(BUTTON_RETURN);
         returnButton.RegisterCallback<ClickEvent>(e => {HandleReturnClick();});
         returnButton.RegisterCallback<KeyDownEvent>(e => { if (confirmKeys.Contains(e.keyCode)) HandleReturnClick();});
 
         gameOverDoc.rootVisualElement.dataSource = data;
-        Label scoreLabel = gameOverDoc.rootVisualElement.Q<Label>("HighScore");
+        Label scoreLabel = gameOverDoc.rootVisualElement.Q<Label>(LABEL_HIGHSCORE);
         scoreLabel.SetBinding(nameof(Label.text), new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(GameData.HighScore)),
@@ -93,72 +110,73 @@ public class UIHandler : MonoBehaviour
         pauseDoc.gameObject.SetActive(true);
         pauseDoc.rootVisualElement.visible = false;
         pauseDoc.rootVisualElement.dataSource = data;
-        Label scoreLabel = pauseDoc.rootVisualElement.Q<Label>("HighScore");
+        Label scoreLabel = pauseDoc.rootVisualElement.Q<Label>(LABEL_HIGHSCORE);
         scoreLabel.SetBinding(nameof(Label.text), new DataBinding
         {
             dataSourcePath = new PropertyPath(nameof(GameData.HighScore)),
             bindingMode = BindingMode.ToTarget
         });
 
-        Button quitButton = pauseDoc.rootVisualElement.Q<Button>("Quit");
+        quitButton = pauseDoc.rootVisualElement.Q<Button>(BUTTON_QUIT);
         quitButton.RegisterCallback<ClickEvent>(e => {HandleQuitClick();});
-        quitButton.RegisterCallback<KeyDownEvent>(e => { if (confirmKeys.Contains(e.keyCode)) HandleReturnClick();});
+        quitButton.RegisterCallback<KeyDownEvent>(e => { if (confirmKeys.Contains(e.keyCode)) HandleQuitClick();});
 
     }
 
     private void ShowPauseUI()
     {
         pauseDoc.rootVisualElement.visible = true;
-        var button = hudDoc.rootVisualElement.Q<Button>("Pause");
-        button.text = "Un<u>pause</u>";
+        pauseButton.text = TEXT_UNPAUSE;
     }
 
     private void HidePauseUI()
     {
         pauseDoc.rootVisualElement.visible = false;
-        var button = hudDoc.rootVisualElement.Q<Button>("Pause");
-        button.text = "<u>Pause</u>";
+        pauseButton.text = TEXT_PAUSE;
     }
     
     private void ShowGameOverUI()
     {
         HidePauseUI();
         gameOverDoc.rootVisualElement.visible = true;
-        hudDoc.rootVisualElement.Q<Button>("Pause").visible = false;
-        StartCoroutine(DisableButtons(new List<Button>{gameOverDoc.rootVisualElement.Q<Button>("Play"), gameOverDoc.rootVisualElement.Q<Button>("Return")}, 0.5f));
+        pauseButton.visible = false;
+        StartCoroutine(DisableButtons(DISABLE_DURATION));
     }
 
-    private IEnumerator DisableButtons(List<Button> buttons, float duration)
+    private IEnumerator DisableButtons(float duration)
     {
+        // disable buttons so player can't instantly mash into new game
+        var buttons = new List<Button>{playButton, returnButton};
         foreach (var button in buttons) button.SetEnabled(false);
         yield return new WaitForSeconds(duration);
         foreach (var button in buttons) button.SetEnabled(true);
+        playButton.Focus(); 
     }
   
     public void HandlePlayClick()
     {
-        if (!gameOverDoc.rootVisualElement.Q<Button>("Play").visible) return;
+        if (!playButton.visible) return;
         AudioPlayer.Instance.Play();
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene(Constants.Scenes.GAME);
     }
 
     private void HandlePauseClick()
     {
-        if (!hudDoc.rootVisualElement.Q<Button>("Pause").visible) return;
+        if (!pauseButton.visible) return;
         AudioPlayer.Instance.Play();
         GameManager.Instance.PauseGame();
     }
 
     public void HandleReturnClick()
     {
-        if (!gameOverDoc.rootVisualElement.Q<Button>("Return").visible) return;
+        if (!returnButton.visible) return;
         AudioPlayer.Instance.Play();
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene(Constants.Scenes.MENU);
     }
 
     public void HandleQuitClick()
     {
-        if (!pauseDoc.rootVisualElement.Q<Button>("Quit").visible) return;
+        if (!quitButton.visible) return;
         AudioPlayer.Instance.Play();
         GameManager.Instance.GameOver();
     }

@@ -47,7 +47,7 @@ public class GameManager : MonoBehaviour
         spawnGap = 0;
         gameData.State = GameState.InGame;
         uiHandler.InitUIs(gameData);
-        var highScore = PlayerPrefs.GetInt("high_score");
+        var highScore = PlayerPrefs.GetInt(Constants.Prefs.HIGHSCORE);
         gameData.HighScore = highScore;
         player.SetActive(true);
     }
@@ -105,7 +105,7 @@ public class GameManager : MonoBehaviour
         if (gameData.Score > gameData.HighScore) 
         {
             gameData.HighScore = gameData.Score;
-            PlayerPrefs.SetInt("high_score", gameData.HighScore);
+            PlayerPrefs.SetInt(Constants.Prefs.HIGHSCORE, gameData.HighScore);
         }
         Time.timeScale = 1;
     }

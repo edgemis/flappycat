@@ -8,6 +8,10 @@ using System;
 
 public class MainMenuUIHandler : MonoBehaviour
 {
+    private const string BUTTON_PLAY = "MainPlay";
+    private const string LABEL_HIGHSCORE = "HighScore";
+    private const string TEXT_HIGHSCORE = "High Score: {0}";
+
     [SerializeField] private UIDocument uiDoc;
 
     private List<KeyCode> confirmKeys = new List<KeyCode>(new KeyCode[]{KeyCode.Return, KeyCode.Space});
@@ -15,24 +19,24 @@ public class MainMenuUIHandler : MonoBehaviour
 
     private void Start()
     {
-        playAction = InputSystem.actions.FindAction("Play");  
+        playAction = InputSystem.actions.FindAction(Constants.Actions.PLAY);  
     }
 
     public void InitMainMenu(float highScore)
     {
-        Button playButton = uiDoc.rootVisualElement.Q<Button>("MainPlay");
+        Button playButton = uiDoc.rootVisualElement.Q<Button>(BUTTON_PLAY);
         playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
         playButton.RegisterCallback<KeyDownEvent>(e => {if (confirmKeys.Contains(e.keyCode)) HandlePlayClick();});  
         playButton.Focus();   
 
-        Label scoreLabel = uiDoc.rootVisualElement.Q<Label>("HighScore");
-        scoreLabel.text = "High Score: "+ highScore;
+        Label scoreLabel = uiDoc.rootVisualElement.Q<Label>(LABEL_HIGHSCORE);
+        scoreLabel.text = String.Format(TEXT_HIGHSCORE, highScore);
     }
         
     public void HandlePlayClick()
     {
         AudioPlayer.Instance.Play();
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene(Constants.Scenes.GAME);
     }
 
     private void Update()

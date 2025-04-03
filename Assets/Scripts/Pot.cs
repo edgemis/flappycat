@@ -20,17 +20,17 @@ public class Pot : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(Active && (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Pot")))
+        if(Active && (collision.gameObject.CompareTag(Constants.Tags.PLAYER) || collision.gameObject.CompareTag(Constants.Tags.POT)))
         {
             hit = true;
             vfx.enabled = true;
         }
-        if(Active && collision.gameObject.CompareTag("Floor"))
+        if(Active && collision.gameObject.CompareTag(Constants.Tags.FLOOR))
         {
             GameManager.Instance.AddScore(score);
             Active = false;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
-            body.excludeLayers = LayerMask.GetMask("Player");
+            body.excludeLayers = LayerMask.GetMask(Constants.Layers.PLAYER);
             var rng = Random.Range(0, sounds.Count);
             audioSource.PlayOneShot(sounds[rng]);
             vfx.enabled = true;

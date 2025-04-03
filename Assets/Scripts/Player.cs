@@ -16,7 +16,7 @@ public class Player : MonoBehaviour
 
     void Start()
     {
-        jumpAction = InputSystem.actions.FindAction("Jump");
+        jumpAction = InputSystem.actions.FindAction(Constants.Actions.JUMP);
         Jump();
     }
 
@@ -45,7 +45,7 @@ public class Player : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.CompareTag("Pot"))
+        if(collision.gameObject.CompareTag(Constants.Tags.POT))
         {
             if(collision.gameObject.GetComponent<Pot>() != null && collision.gameObject.GetComponent<Pot>().Active)
             {
