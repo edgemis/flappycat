@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class Pot : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D body;   
     [SerializeField] private List<AudioClip> sounds;
     [SerializeField] private AudioSource audioSource; 
+    [SerializeField] private VisualEffect vfx; // vfx not supported on WebGL build
 
     public bool Active{ get; private set;}
     private int score = 1;
@@ -21,6 +23,7 @@ public class Pot : MonoBehaviour
         if(Active && (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Pot")))
         {
             hit = true;
+            vfx.enabled = true;
         }
         if(Active && collision.gameObject.CompareTag("Floor"))
         {
@@ -30,6 +33,8 @@ public class Pot : MonoBehaviour
             body.excludeLayers = LayerMask.GetMask("Player");
             var rng = Random.Range(0, sounds.Count);
             audioSource.PlayOneShot(sounds[rng]);
+            vfx.enabled = true;
+            vfx.Play();
         }
     }
 

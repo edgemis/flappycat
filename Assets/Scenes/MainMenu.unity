@@ -862,7 +862,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiDoc: {fileID: 632403707}
-  audioSource: {fileID: 632403713}
 --- !u!82 &632403713
 AudioSource:
   m_ObjectHideFlags: 0

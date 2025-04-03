@@ -22,8 +22,6 @@ public class Player : MonoBehaviour
 
     public void Jump()
     {
-        //if (EventSystem.current.IsPointerOverGameObject()) return;
-        //if (Time.timeScale == 0) return;
         body.linearVelocity = new Vector2(0, jumpForce);
         audioSource.PlayOneShot(jumpSfx);
     }
