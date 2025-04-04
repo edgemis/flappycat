@@ -4,10 +4,14 @@ using UnityEngine.VFX;
 
 public class Pot : MonoBehaviour
 {
+    private const string ANIM_SOIL = "soilfx";
+    private const string ANIM_BREAK = "pot_break";
+
     [SerializeField] private Rigidbody2D body;   
     [SerializeField] private List<AudioClip> sounds;
     [SerializeField] private AudioSource audioSource; 
     [SerializeField] private VisualEffect vfx; // vfx not supported on WebGL build
+    [SerializeField] private Animator animator;
 
     public bool Active{ get; private set;}
     private int score = 1;
@@ -23,7 +27,15 @@ public class Pot : MonoBehaviour
         if(Active && (collision.gameObject.CompareTag(Constants.Tags.PLAYER) || collision.gameObject.CompareTag(Constants.Tags.POT)))
         {
             hit = true;
+#if !UNITY_WEBGL
             vfx.enabled = true;
+#else
+            if (!animator.enabled)
+            {
+                animator.enabled = true;
+                animator.Play(ANIM_SOIL,0,0);
+            }
+#endif
         }
         if(Active && collision.gameObject.CompareTag(Constants.Tags.FLOOR))
         {
@@ -33,8 +45,12 @@ public class Pot : MonoBehaviour
             body.excludeLayers = LayerMask.GetMask(Constants.Layers.PLAYER);
             var rng = Random.Range(0, sounds.Count);
             audioSource.PlayOneShot(sounds[rng]);
+#if !UNITY_WEBGL
             vfx.enabled = true;
             vfx.Play();
+#endif
+            animator.enabled = true;
+            animator.Play(ANIM_BREAK,0,0);
         }
     }
 
