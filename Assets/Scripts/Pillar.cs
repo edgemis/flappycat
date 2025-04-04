@@ -8,6 +8,11 @@ public class Pillar : MonoBehaviour
     [SerializeField] private Pot pot;  
     [SerializeField] private float heightVariance;
 
+    public Vector2 GetPosition()
+    {
+        return body.transform.position;
+    }
+
     void Start()
     {
         var rng = Random.Range(-heightVariance, heightVariance);

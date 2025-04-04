@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.Rendering.Universal;
 
 
 public class GameManager : MonoBehaviour
@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private UIHandler uiHandler;
     [SerializeField] private Player player;  
     [SerializeField] private List<BgObject> bgObjects;
+    [SerializeField] private Light2D lightSource;
 
     private Vector2 direction = new Vector2(-1,0);
     private List<Pillar> pillars = new();
@@ -24,6 +25,7 @@ public class GameManager : MonoBehaviour
     private float distance = 0;
     private float spawnGap;
     private GameData gameData = new();
+    private bool dawning;
     
     public static GameManager Instance { get; private set; }
     public bool Over{get{ return gameData.State == GameState.GameOver; } }
@@ -60,14 +62,28 @@ public class GameManager : MonoBehaviour
             if (obj.transform.position.x < destroyArea.position.x) obj.transform.position = new Vector2(spawnArea.position.x, obj.transform.position.y);   
         }
 
+        List<Pillar> pillarsToRemove = new();
+        foreach (var pillar in pillars)
+        {
+            pillar.Move(direction * speed);
+            if (pillar.GetPosition().x < destroyArea.position.x) pillarsToRemove.Add(pillar);
+        }
+
+        foreach (var pillar in pillarsToRemove)
+        {
+            pillars.Remove(pillar);
+            Destroy(pillar.gameObject);
+        }
+
         if (Over) return;
-        if (player.transform.position.x < gameOverArea.position.x)
+        if (player.GetPosition().x < gameOverArea.position.x)
         {
             GameOver();
             return;
         }
 
         var dt = Time.deltaTime;
+        var prevTime = (int)totalTimer;
         totalTimer += dt;
         gameData.Time = totalTimer;
         distance += dt * speed;
@@ -79,21 +95,21 @@ public class GameManager : MonoBehaviour
             spawnGap = spawnGapDefault + gapRng;
             var rng = Random.Range(0,2);
             var spawnPoint = rng > 0 ? spawnAreaTop : spawnArea;
-            var pillar =Instantiate(pillarPrefab, spawnPoint);
+            var pillar = Instantiate(pillarPrefab, spawnPoint);
             pillars.Add(pillar);
         }
 
-        List<Pillar> pillarsToRemove = new();
-        foreach (var pillar in pillars)
-        {
-            pillar.Move(direction * speed);
-            if (pillar.transform.position.x < destroyArea.position.x) pillarsToRemove.Add(pillar);
-        }
-
-        foreach (var pillar in pillarsToRemove)
-        {
-            pillars.Remove(pillar);
-            Destroy(pillar.gameObject);
+        if ((int)(totalTimer) != prevTime){
+            if (lightSource.color.r <= 0) dawning = true;
+            else if (lightSource.color.b >= 1) dawning = false;
+            if (!dawning)
+            {
+                lightSource.color = new Color(lightSource.color.r - (4f/255f), lightSource.color.g - (3f/255f), lightSource.color.b - (0.5f/255f), lightSource.color.a);
+            }
+            else
+            {
+                lightSource.color = new Color(lightSource.color.r + (6f/255f), lightSource.color.g + (4f/255f), lightSource.color.b + (1f/255f), lightSource.color.a);
+            }
         }
     }
 

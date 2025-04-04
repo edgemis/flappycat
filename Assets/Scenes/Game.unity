@@ -828,7 +828,6 @@ MonoBehaviour:
   hudDoc: {fileID: 632403707}
   pauseDoc: {fileID: 1662340744}
   gameOverDoc: {fileID: 1723366960}
-  audioSource: {fileID: 632403710}
 --- !u!82 &632403710
 AudioSource:
   m_ObjectHideFlags: 0
@@ -973,6 +972,7 @@ MonoBehaviour:
   - {fileID: 1370793519}
   - {fileID: 1888267841}
   - {fileID: 413332118}
+  lightSource: {fileID: 619394801}
 --- !u!4 &715068990
 Transform:
   m_ObjectHideFlags: 0

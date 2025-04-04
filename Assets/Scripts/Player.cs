@@ -14,7 +14,12 @@ public class Player : MonoBehaviour
     private InputAction jumpAction;
     private bool active;
 
-    void Start()
+    public Vector2 GetPosition()
+    {
+        return body.transform.position;
+    }
+
+    private void Start()
     {
         jumpAction = InputSystem.actions.FindAction(Constants.Actions.JUMP);
         Jump();
