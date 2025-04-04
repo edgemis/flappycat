@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using System.Collections;
 
 public class Player : MonoBehaviour
 {
@@ -22,24 +23,31 @@ public class Player : MonoBehaviour
     private void Start()
     {
         jumpAction = InputSystem.actions.FindAction(Constants.Actions.JUMP);
-        Jump();
+        StartCoroutine(Jump());
     }
 
-    public void Jump()
+    public IEnumerator Jump()
     {
-        body.linearVelocity = new Vector2(0, jumpForce);
-        audioSource.PlayOneShot(jumpSfx);
-    }
-
-    public void Meow()
-    {
-        audioSource.PlayOneShot(meowSfx);        
+        yield return new WaitForEndOfFrame(); // let pause status register first
+        if (!GameManager.Instance.Paused)
+        {
+            body.linearVelocity = new Vector2(0, jumpForce);
+            audioSource.PlayOneShot(jumpSfx);
+        }
     }
 
     void Update()
     {
         if (!active || GameManager.Instance.Paused) return;
-        if (jumpAction.triggered) Jump();
+        if (jumpAction.triggered) 
+        {
+           StartCoroutine(Jump());
+        }
+    }
+
+    public void Meow()
+    {
+        audioSource.PlayOneShot(meowSfx);        
     }
 
     public void SetActive(bool on)

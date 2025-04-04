@@ -55,7 +55,7 @@ public class UIHandler : MonoBehaviour
     {
         hudDoc.gameObject.SetActive(true);
         pauseButton = hudDoc.rootVisualElement.Q<Button>(BUTTON_PAUSE);
-        pauseButton.RegisterCallback<ClickEvent>(e => {HandlePauseClick();});
+        pauseButton.RegisterCallback<PointerDownEvent>(e => {HandlePauseClick();},TrickleDown.TrickleDown); // use PointerDownEvent instead of ClickEvent to prevent conflict with Jump action
         pauseButton.RegisterCallback<NavigationSubmitEvent>(e => {HandlePauseClick();});
 
         hudDoc.rootVisualElement.dataSource = data;
