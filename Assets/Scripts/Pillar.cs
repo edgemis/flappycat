@@ -1,27 +1,29 @@
-using System.Xml;
 using UnityEngine;
 
-public class Pillar : MonoBehaviour
+namespace Zoomies
 {
-
-    [SerializeField] private Rigidbody2D body;   
-    [SerializeField] private Pot pot;  
-    [SerializeField] private float heightVariance;
-
-    public Vector2 GetPosition()
+    public class Pillar : MonoBehaviour
     {
-        return body.transform.position;
-    }
 
-    void Start()
-    {
-        var rng = Random.Range(-heightVariance, heightVariance);
-        transform.Translate(new Vector2(0, rng));      
-    }
+        [SerializeField] private Rigidbody2D body;   
+        [SerializeField] private Pot pot;  
+        [SerializeField] private float heightVariance;
 
-    public void Move(Vector2 direction)
-    {
-        body.linearVelocity = direction;
-        pot.Move(direction);
+        public Vector2 GetPosition()
+        {
+            return body.transform.position;
+        }
+
+        void Start()
+        {
+            var rng = Random.Range(-heightVariance, heightVariance);
+            transform.Translate(new Vector2(0, rng));      
+        }
+
+        public void Move(Vector2 direction)
+        {
+            body.linearVelocity = direction;
+            pot.Move(direction);
+        }
     }
 }

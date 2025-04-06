@@ -1,47 +1,47 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using Unity.Properties;
 using UnityEngine.SceneManagement;
-using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
-using Unity.VisualScripting;
 
-public class MainMenuUIHandler : MonoBehaviour
+namespace Zoomies
 {
-    private const string BUTTON_PLAY = "MainPlay";
-    private const string LABEL_HIGHSCORE = "HighScore";
-    private const string TEXT_HIGHSCORE = "High Score: {0}";
-
-    [SerializeField] private UIDocument uiDoc;
-
-    private InputAction playAction;
-
-    private void Start()
+    public class MainMenuUIHandler : MonoBehaviour
     {
-        playAction = InputSystem.actions.FindAction(Constants.Actions.PLAY);  
-    }
+        private const string BUTTON_PLAY = "MainPlay";
+        private const string LABEL_HIGHSCORE = "HighScore";
+        private const string TEXT_HIGHSCORE = "High Score: {0}";
 
-    public void InitMainMenu(float highScore)
-    {
-        Button playButton = uiDoc.rootVisualElement.Q<Button>(BUTTON_PLAY);
-        playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
-        playButton.RegisterCallback<NavigationSubmitEvent>(e => {HandlePlayClick();});
+        [SerializeField] private UIDocument uiDoc;
 
-        playButton.Focus();   
+        private InputAction playAction;
 
-        Label scoreLabel = uiDoc.rootVisualElement.Q<Label>(LABEL_HIGHSCORE);
-        scoreLabel.text = String.Format(TEXT_HIGHSCORE, highScore);
-    }
-        
-    public void HandlePlayClick()
-    {
-        AudioPlayer.Instance.Play();
-        SceneManager.LoadScene(Constants.Scenes.GAME);
-    }
+        private void Start()
+        {
+            playAction = InputSystem.actions.FindAction(Constants.Actions.PLAY);  
+        }
 
-    private void Update()
-    {
-        if (playAction.triggered) HandlePlayClick();
+        public void InitMainMenu(float highScore)
+        {
+            Button playButton = uiDoc.rootVisualElement.Q<Button>(BUTTON_PLAY);
+            playButton.RegisterCallback<ClickEvent>(e => {HandlePlayClick();});
+            playButton.RegisterCallback<NavigationSubmitEvent>(e => {HandlePlayClick();});
+
+            playButton.Focus();   
+
+            Label scoreLabel = uiDoc.rootVisualElement.Q<Label>(LABEL_HIGHSCORE);
+            scoreLabel.text = String.Format(TEXT_HIGHSCORE, highScore);
+        }
+            
+        public void HandlePlayClick()
+        {
+            AudioPlayer.Instance.Play();
+            SceneManager.LoadScene(Constants.Scenes.GAME);
+        }
+
+        private void Update()
+        {
+            if (playAction.triggered) HandlePlayClick();
+        }
     }
 }

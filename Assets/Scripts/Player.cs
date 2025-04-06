@@ -1,68 +1,70 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
 using System.Collections;
 
-public class Player : MonoBehaviour
+namespace Zoomies
 {
-    [SerializeField] private float jumpForce;
-    [SerializeField] private float potBoost;
-    [SerializeField] private Rigidbody2D body;   
-    [SerializeField] private AudioSource audioSource;  
-    [SerializeField] private AudioClip jumpSfx;
-    [SerializeField] private AudioClip meowSfx;
-
-    private InputAction jumpAction;
-    private bool active;
-
-    public Vector2 GetPosition()
+    public class Player : MonoBehaviour
     {
-        return body.transform.position;
-    }
+        [SerializeField] private float jumpForce;
+        [SerializeField] private float potBoost;
+        [SerializeField] private Rigidbody2D body;   
+        [SerializeField] private AudioSource audioSource;  
+        [SerializeField] private AudioClip jumpSfx;
+        [SerializeField] private AudioClip meowSfx;
 
-    private void Start()
-    {
-        jumpAction = InputSystem.actions.FindAction(Constants.Actions.JUMP);
-        StartCoroutine(Jump());
-    }
+        private InputAction jumpAction;
+        private bool active;
 
-    public IEnumerator Jump()
-    {
-        yield return new WaitForEndOfFrame(); // let pause status register first
-        if (!GameManager.Instance.Paused)
+        public Vector2 GetPosition()
         {
-            body.linearVelocity = new Vector2(0, jumpForce);
-            audioSource.PlayOneShot(jumpSfx);
+            return body.transform.position;
         }
-    }
 
-    void Update()
-    {
-        if (!active || GameManager.Instance.Paused) return;
-        if (jumpAction.triggered) 
+        private void Start()
         {
-           StartCoroutine(Jump());
+            jumpAction = InputSystem.actions.FindAction(Constants.Actions.JUMP);
+            StartCoroutine(Jump());
         }
-    }
 
-    public void Meow()
-    {
-        audioSource.PlayOneShot(meowSfx);        
-    }
-
-    public void SetActive(bool on)
-    {
-        active = on;
-    }
-
-    
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if(collision.gameObject.CompareTag(Constants.Tags.POT))
+        public IEnumerator Jump()
         {
-            if(collision.gameObject.GetComponent<Pot>() != null && collision.gameObject.GetComponent<Pot>().Active)
+            // let pause status register first
+            yield return new WaitForEndOfFrame(); 
+            if (!GameManager.Instance.Paused)
             {
-                body.AddForce(new Vector2(potBoost,0), ForceMode2D.Impulse);
+                body.linearVelocity = new Vector2(0, jumpForce);
+                audioSource.PlayOneShot(jumpSfx);
+            }
+        }
+
+        void Update()
+        {
+            if (!active || GameManager.Instance.Paused) return;
+            if (jumpAction.triggered) 
+            {
+            StartCoroutine(Jump());
+            }
+        }
+
+        public void Meow()
+        {
+            audioSource.PlayOneShot(meowSfx);        
+        }
+
+        public void SetActive(bool on)
+        {
+            active = on;
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if(collision.gameObject.CompareTag(Constants.Tags.POT))
+            {
+                if(collision.gameObject.GetComponent<Pot>() != null && collision.gameObject.GetComponent<Pot>().Active)
+                {
+                    body.AddForce(new Vector2(potBoost,0), ForceMode2D.Impulse);
+                }
             }
         }
     }

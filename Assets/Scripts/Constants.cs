@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public static class Constants
+namespace Zoomies
 {
+    public static class Constants
+    {
         public static class Scenes
         {
             public const string GAME = "Game";
@@ -33,5 +35,5 @@ public static class Constants
         {
             public const string HIGHSCORE = "high_score";
         }
-
+    }
 }

@@ -1,149 +1,163 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-
-public class GameManager : MonoBehaviour
+namespace Zoomies
 {
-    [SerializeField] private Pillar pillarPrefab;
-    [SerializeField] private Transform spawnArea;
-    [SerializeField] private Transform spawnAreaTop;
-    [SerializeField] private Transform destroyArea;
-    [SerializeField] private Transform gameOverArea;
-    [SerializeField] private float spawnGapDefault;
-    [SerializeField] private float spawnGapVariance;
-    [SerializeField] private float speed;
-    [SerializeField] private float speedIncrement;
-    [SerializeField] private UIHandler uiHandler;
-    [SerializeField] private Player player;  
-    [SerializeField] private List<BgObject> bgObjects;
-    [SerializeField] private Light2D lightSource;
-
-    private Vector2 direction = new Vector2(-1,0);
-    private List<Pillar> pillars = new();
-    private float totalTimer = 0;
-    private float distance = 0;
-    private float spawnGap;
-    private GameData gameData = new();
-    private bool dawning;
-    
-    public static GameManager Instance { get; private set; }
-    public bool Over{get{ return gameData.State == GameState.GameOver; } }
-    public bool Paused{get { return gameData.State == GameState.Paused; } }
-
-    private void Awake() 
-    { 
-        if (Instance != null && Instance != this) 
-        { 
-            Destroy(this); 
-        } 
-        else 
-        { 
-            Instance = this; 
-        } 
-    }
-
-    void Start()
+    public class GameManager : MonoBehaviour
     {
-        Time.timeScale = 1;
-        spawnGap = 0;
-        gameData.State = GameState.InGame;
-        uiHandler.InitUIs(gameData);
-        var highScore = PlayerPrefs.GetInt(Constants.Prefs.HIGHSCORE);
-        gameData.HighScore = highScore;
-        player.SetActive(true);
-    }
+        [SerializeField] private Pillar pillarPrefab;
+        [SerializeField] private Transform spawnArea;
+        [SerializeField] private Transform spawnAreaTop;
+        [SerializeField] private Transform destroyArea;
+        [SerializeField] private Transform gameOverArea;
+        [SerializeField] private float spawnGapDefault;
+        [SerializeField] private float spawnGapVariance;
+        [SerializeField] private float speed;
+        [SerializeField] private float speedIncrement;
+        [SerializeField] private UIHandler uiHandler;
+        [SerializeField] private Player player;  
+        [SerializeField] private List<BgObject> bgObjects;
+        [SerializeField] private Light2D lightSource;
 
-    void Update()
-    {
-        foreach (var obj in bgObjects)
-        {
-            obj.Move(direction * speed);
-            if (obj.transform.position.x < destroyArea.position.x) obj.transform.position = new Vector2(spawnArea.position.x, obj.transform.position.y);   
+        private Vector2 direction = new Vector2(-1,0);
+        private List<Pillar> pillars = new();
+        private float totalTimer = 0;
+        private float distance = 0;
+        private float spawnGap;
+        private GameData gameData = new();
+        private bool dawning;
+        
+        public static GameManager Instance { get; private set; }
+        public bool Over{get{ return gameData.State == GameState.GameOver; } }
+        public bool Paused{get { return gameData.State == GameState.Paused; } }
+
+        private void Awake() 
+        { 
+            if (Instance != null && Instance != this) 
+            { 
+                Destroy(this); 
+            } 
+            else 
+            { 
+                Instance = this; 
+            } 
         }
 
-        List<Pillar> pillarsToRemove = new();
-        foreach (var pillar in pillars)
+        void Start()
         {
-            pillar.Move(direction * speed);
-            if (pillar.GetPosition().x < destroyArea.position.x) pillarsToRemove.Add(pillar);
+            Time.timeScale = 1;
+            spawnGap = 0;
+            gameData.State = GameState.InGame;
+            uiHandler.InitUIs(gameData);
+            var highScore = PlayerPrefs.GetInt(Constants.Prefs.HIGHSCORE);
+            gameData.HighScore = highScore;
+            player.SetActive(true);
         }
 
-        foreach (var pillar in pillarsToRemove)
+        void Update()
         {
-            pillars.Remove(pillar);
-            Destroy(pillar.gameObject);
+            foreach (var obj in bgObjects)
+            {
+                obj.Move(direction * speed);
+                if (obj.transform.position.x < destroyArea.position.x) obj.transform.position = new Vector2(spawnArea.position.x, obj.transform.position.y);   
+            }
+
+            List<Pillar> pillarsToRemove = new();
+            foreach (var pillar in pillars)
+            {
+                pillar.Move(direction * speed);
+                if (pillar.GetPosition().x < destroyArea.position.x) pillarsToRemove.Add(pillar);
+            }
+
+            foreach (var pillar in pillarsToRemove)
+            {
+                pillars.Remove(pillar);
+                Destroy(pillar.gameObject);
+            }
+
+            if (Over) return;
+            if (player.GetPosition().x < gameOverArea.position.x)
+            {
+                GameOver();
+                return;
+            }
+
+            var dt = Time.deltaTime;
+            var prevTime = (int)totalTimer;
+            totalTimer += dt;
+            gameData.Time = totalTimer;
+            distance += dt * speed;
+            if (distance >= spawnGap)
+            {
+                distance = 0;
+                speed += speedIncrement;
+                var gapRng = Random.Range(-spawnGapVariance, spawnGapVariance);
+                spawnGap = spawnGapDefault + gapRng;
+                var rng = Random.Range(0,2);
+                var spawnPoint = rng > 0 ? spawnAreaTop : spawnArea;
+                var pillar = Instantiate(pillarPrefab, spawnPoint);
+                pillars.Add(pillar);
+            }
+
+            if ((int)totalTimer != prevTime){
+                AdjustLighting();
+            }
         }
 
-        if (Over) return;
-        if (player.GetPosition().x < gameOverArea.position.x)
+        private void AdjustLighting()
         {
-            GameOver();
-            return;
-        }
-
-        var dt = Time.deltaTime;
-        var prevTime = (int)totalTimer;
-        totalTimer += dt;
-        gameData.Time = totalTimer;
-        distance += dt * speed;
-        if (distance >= spawnGap)
-        {
-            distance = 0;
-            speed += speedIncrement;
-            var gapRng = Random.Range(-spawnGapVariance, spawnGapVariance);
-            spawnGap = spawnGapDefault + gapRng;
-            var rng = Random.Range(0,2);
-            var spawnPoint = rng > 0 ? spawnAreaTop : spawnArea;
-            var pillar = Instantiate(pillarPrefab, spawnPoint);
-            pillars.Add(pillar);
-        }
-
-        if ((int)(totalTimer) != prevTime){
             if (lightSource.color.r <= 0) dawning = true;
             else if (lightSource.color.b >= 1) dawning = false;
+            
+            var redRatio = 4f/255f;
+            var greenRatio = 3f/255f;
+            var blueRatio = 0.5f/255f;
+
+
             if (!dawning)
             {
                 lightSource.color = new Color(lightSource.color.r - (4f/255f), lightSource.color.g - (3f/255f), lightSource.color.b - (0.5f/255f), lightSource.color.a);
             }
             else
             {
-                lightSource.color = new Color(lightSource.color.r + (6f/255f), lightSource.color.g + (4f/255f), lightSource.color.b + (1f/255f), lightSource.color.a);
+                lightSource.color = new Color(lightSource.color.r + (4f/255f), lightSource.color.g + (3f/255f), lightSource.color.b + (0.5f/255f), lightSource.color.a);
             }
         }
-    }
 
-    public void GameOver()
-    {
-        gameData.State = GameState.GameOver;
-        player.Meow();
-        player.SetActive(false);
-        if (gameData.Score > gameData.HighScore) 
+        public void GameOver()
         {
-            gameData.HighScore = gameData.Score;
-            PlayerPrefs.SetInt(Constants.Prefs.HIGHSCORE, gameData.HighScore);
-        }
-        Time.timeScale = 1;
-    }
-
-    public void AddScore(int points)
-    {
-        if (Over) return;
-        gameData.Score += points;
-        gameData.Score = gameData.Score;
-    }
-
-    public void PauseGame()
-    {
-        if (!Paused && !Over)
-        {
-            Time.timeScale = 0;
-            gameData.State = GameState.Paused;
-        }
-        else if (!Over)
-        {
+            gameData.State = GameState.GameOver;
+            player.Meow();
+            player.SetActive(false);
+            if (gameData.Score > gameData.HighScore) 
+            {
+                gameData.HighScore = gameData.Score;
+                PlayerPrefs.SetInt(Constants.Prefs.HIGHSCORE, gameData.HighScore);
+            }
             Time.timeScale = 1;
-            gameData.State = GameState.InGame;
+        }
+
+        public void AddScore(int points)
+        {
+            if (Over) return;
+            gameData.Score += points;
+            gameData.Score = gameData.Score;
+        }
+
+        public void PauseGame()
+        {
+            if (!Paused && !Over)
+            {
+                Time.timeScale = 0;
+                gameData.State = GameState.Paused;
+            }
+            else if (!Over)
+            {
+                Time.timeScale = 1;
+                gameData.State = GameState.InGame;
+            }
         }
     }
 }

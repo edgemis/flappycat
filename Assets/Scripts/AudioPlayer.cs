@@ -1,26 +1,29 @@
 using UnityEngine;
 
-public class AudioPlayer : MonoBehaviour
+namespace Zoomies
 {
-    [SerializeField] private AudioSource source;
-
-    public static AudioPlayer Instance { get; private set; }
-
-    private void Awake()
+    public class AudioPlayer : MonoBehaviour
     {
-        if (Instance != null && Instance != this) 
-        { 
-            Destroy(this); 
-        } 
-        else 
-        { 
-            Instance = this; 
-        } 
-        DontDestroyOnLoad(this.gameObject);  
-    }
+        [SerializeField] private AudioSource source;
 
-    public void Play()
-    {
-        source.Play();
+        public static AudioPlayer Instance { get; private set; }
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this) 
+            { 
+                Destroy(this); 
+            } 
+            else 
+            { 
+                Instance = this; 
+            } 
+            DontDestroyOnLoad(this.gameObject);  
+        }
+
+        public void Play()
+        {
+            source.Play();
+        }
     }
 }

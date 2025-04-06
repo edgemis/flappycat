@@ -2,6 +2,8 @@ using System.Xml;
 using UnityEngine;
 using Unity.Properties;
 
+namespace Zoomies
+{
 public class GameData
 {
     [CreateProperty]
@@ -20,4 +22,5 @@ public enum GameState
     InGame,
     Paused,
     GameOver,
+}
 }
