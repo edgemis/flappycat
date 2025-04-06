@@ -974,6 +974,7 @@ MonoBehaviour:
   - {fileID: 1888267841}
   - {fileID: 413332118}
   lightSource: {fileID: 619394801}
+  colorChange: {r: 0.015686275, g: 0.011764706, b: 0.0019607844, a: 0}
   pool: {fileID: 715068991}
 --- !u!4 &715068990
 Transform:

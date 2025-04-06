@@ -20,6 +20,7 @@ namespace Zoomies
         [SerializeField] private Player player;  
         [SerializeField] private List<BgObject> bgObjects;
         [SerializeField] private Light2D lightSource;
+        [SerializeField] private Color colorChange;
         [SerializeField] private ObjectPool pool;
 
         private Vector2 direction = new Vector2(-1,0);
@@ -113,18 +114,13 @@ namespace Zoomies
             if (lightSource.color.r <= 0) dawning = true;
             else if (lightSource.color.b >= 1) dawning = false;
             
-            var redRatio = 4f/255f;
-            var greenRatio = 3f/255f;
-            var blueRatio = 0.5f/255f;
-
-
             if (!dawning)
             {
-                lightSource.color = new Color(lightSource.color.r - (4f/255f), lightSource.color.g - (3f/255f), lightSource.color.b - (0.5f/255f), lightSource.color.a);
+                lightSource.color = new Color(lightSource.color.r - colorChange.r, lightSource.color.g - colorChange.g, lightSource.color.b - colorChange.b, lightSource.color.a);
             }
             else
             {
-                lightSource.color = new Color(lightSource.color.r + (4f/255f), lightSource.color.g + (3f/255f), lightSource.color.b + (0.5f/255f), lightSource.color.a);
+                lightSource.color = new Color(lightSource.color.r + colorChange.r, lightSource.color.g + colorChange.g, lightSource.color.b + colorChange.b, lightSource.color.a);
             }
         }
 
