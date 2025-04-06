@@ -20,6 +20,7 @@ namespace Zoomies
         [SerializeField] private Player player;  
         [SerializeField] private List<BgObject> bgObjects;
         [SerializeField] private Light2D lightSource;
+        [SerializeField] private ObjectPool pool;
 
         private Vector2 direction = new Vector2(-1,0);
         private List<Pillar> pillars = new();
@@ -74,7 +75,7 @@ namespace Zoomies
             foreach (var pillar in pillarsToRemove)
             {
                 pillars.Remove(pillar);
-                Destroy(pillar.gameObject);
+                pool.AddToPool(pillar);
             }
 
             if (Over) return;
@@ -97,7 +98,8 @@ namespace Zoomies
                 spawnGap = spawnGapDefault + gapRng;
                 var rng = Random.Range(0,2);
                 var spawnPoint = rng > 0 ? spawnAreaTop : spawnArea;
-                var pillar = Instantiate(pillarPrefab, spawnPoint);
+                var pillar = pool.GetPillar(spawnArea);
+                pillar.Init(spawnPoint.position);
                 pillars.Add(pillar);
             }
 

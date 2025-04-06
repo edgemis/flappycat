@@ -8,6 +8,7 @@ namespace Zoomies
     {
         private const string ANIM_SOIL = "soilfx";
         private const string ANIM_BREAK = "pot_break";
+        private const string ANIM_STATIC = "pot_static";
 
         [SerializeField] private Rigidbody2D body;   
         [SerializeField] private List<AudioClip> sounds;
@@ -19,8 +20,22 @@ namespace Zoomies
         private int score = 1;
         private bool hit;
 
-        private void Start()
+        public void Reset()
         {
+            hit = false;
+            vfx.enabled = false;
+            Active = false;
+            body.constraints = RigidbodyConstraints2D.None;
+            if (body.excludeLayers == LayerMask.GetMask(Constants.Layers.PLAYER)) 
+            {
+                body.excludeLayers -= LayerMask.GetMask(Constants.Layers.PLAYER);
+            }
+        }
+
+        public void Init()
+        {
+            animator.enabled = true;
+            animator.Play(ANIM_STATIC,0,0);          
             Active = true;
         }
 
@@ -32,11 +47,7 @@ namespace Zoomies
 #if !UNITY_WEBGL
                 vfx.enabled = true;
 #else
-                if (!animator.enabled)
-                {
-                    animator.enabled = true;
-                    animator.Play(ANIM_SOIL,0,0);
-                }
+                animator.Play(ANIM_SOIL,0,0);
 #endif
             }
             if(Active && collision.gameObject.CompareTag(Constants.Tags.FLOOR))
@@ -44,14 +55,13 @@ namespace Zoomies
                 GameManager.Instance.AddScore(score);
                 Active = false;
                 body.constraints = RigidbodyConstraints2D.FreezeRotation;
-                body.excludeLayers = LayerMask.GetMask(Constants.Layers.PLAYER);
+                body.excludeLayers += LayerMask.GetMask(Constants.Layers.PLAYER);
                 var rng = Random.Range(0, sounds.Count);
                 audioSource.PlayOneShot(sounds[rng]);
 #if !UNITY_WEBGL
                 vfx.enabled = true;
                 vfx.Play();
 #endif
-                animator.enabled = true;
                 animator.Play(ANIM_BREAK,0,0);
             }
         }
