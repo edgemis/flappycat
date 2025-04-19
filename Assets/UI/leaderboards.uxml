@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/uss.uss?fileID=7433441132597879392&amp;guid=78c07a9c7c6d90448ab281cc5f2410bb&amp;type=3#uss" />
+    <ui:VisualElement class="Scores">
+        <ui:Label text="Rankings"/>
+        <ui:ScrollView name="Rankings"></ui:ScrollView>
+                <ui:VisualElement name="LeaderboardsContainer">
+            <ui:Button text="&lt;u&gt;B&lt;/u&gt;ack" name="LeaderboardsButton" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

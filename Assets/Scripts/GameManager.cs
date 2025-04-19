@@ -135,6 +135,8 @@ namespace Zoomies
                 PlayerPrefs.SetInt(Constants.Prefs.HIGHSCORE, gameData.HighScore);
             }
             Time.timeScale = 1;
+
+            BackendAPI.Instance.PostScore( PlayerPrefs.GetString(Constants.Prefs.PLAYERNAME), gameData.Score);
         }
 
         public void AddScore(int points)

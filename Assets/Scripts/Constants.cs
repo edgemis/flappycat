@@ -29,11 +29,13 @@ namespace Zoomies
             public const string BACK = "Back";
             public const string PAUSE = "Pause";
             public const string QUIT = "Quit";
+            public const string RANK = "Rank";
         }
 
         public static class Prefs
         {
             public const string HIGHSCORE = "high_score";
+            public const string PLAYERNAME = "player_name";
         }
     }
 }

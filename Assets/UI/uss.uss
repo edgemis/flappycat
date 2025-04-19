@@ -27,7 +27,7 @@ Button:focus {
     border-color: white;
 }
 
-Button:hover, #Return:hover, #Quit:hover{
+Button:hover, #Return:hover, #Quit:hover, #LeaderboardsButton:hover{
     background-color: lightyellow;
     translate: 0 -2px;
 }
@@ -72,7 +72,7 @@ Button:hover, #Return:hover, #Quit:hover{
 .Container{
         flex-grow: 1; 
         width: 100%; 
-        height: 100%
+        height: 100%;
         align-items: center; 
         align-content: auto; 
         justify-content: space-evenly; 
@@ -175,3 +175,42 @@ Button:hover, #Return:hover, #Quit:hover{
         left: 25%; right: 25%; 
         background-color: rgba(65, 128, 152, 0); opacity: 1; 
 }
+
+
+#LeaderboardsContainer{
+        flex-grow: 1; 
+        position: absolute; 
+        top: auto; right: 22px; top: 22px;
+}
+
+#LeaderboardsButton{
+        font-size: 20px;
+        background-color: rgb(119, 204, 191);
+}
+
+ScoreItem, .ScoreEntry{
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        flex-direction: row;
+        font-size: 24px;
+}
+
+
+.Scores{
+        background-color: rgba(65, 127, 152, 0.84); opacity: 1; 
+        width: 100%;
+            font-size: 32px;
+
+}
+
+#NameEntry{
+        width: 50%; 
+        position: relative; left: 25%; right: 25%; bottom: 8px; 
+}
+
+#ScoreValue{
+        color: rgb(255, 108, 0);
+}
+

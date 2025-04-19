@@ -16,7 +16,12 @@ namespace Zoomies
 
         private void Awake()
         {
-            uiHandler.InitMainMenu(PlayerPrefs.GetInt(Constants.Prefs.HIGHSCORE));               
+            uiHandler.InitMainMenu(PlayerPrefs.GetInt(Constants.Prefs.HIGHSCORE));                  
+        }
+
+        private void Start()
+        {
+           BackendAPI.Instance.GetLeaderboard();  
         }
 
         void Update()
