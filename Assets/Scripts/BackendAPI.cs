@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using System.IO;
 using System;
+using System.Globalization;
 
 namespace Zoomies
 {
@@ -38,9 +39,9 @@ namespace Zoomies
             StartCoroutine(GetsLeaderBoard(scores));
         }
 
-        public void PostScore(string name, int score)
+        public void PostScore(string name, int score, float time)
         {
-            StartCoroutine(PostsScore(name, score));
+            StartCoroutine(PostsScore(name, score, time));
         }
 
         IEnumerator GetsLeaderBoard(List<ScoreEntry> scores)
@@ -86,13 +87,13 @@ namespace Zoomies
             }
         }
 
-        IEnumerator PostsScore(string name, int score)
+        IEnumerator PostsScore(string name, int score, float time)
         {
             WWWForm form = new WWWForm();
             form.AddField("post_score", "true");
             form.AddField("name", name);
             form.AddField("score", score);
-
+            form.AddField("time", time.ToString("F3", CultureInfo.InvariantCulture));
             using (UnityWebRequest request = UnityWebRequest.Post(highscoreURL, form))
             {
                 yield return request.SendWebRequest();

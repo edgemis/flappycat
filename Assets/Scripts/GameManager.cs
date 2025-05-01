@@ -136,7 +136,7 @@ namespace Zoomies
             }
             Time.timeScale = 1;
 
-            BackendAPI.Instance.PostScore( PlayerPrefs.GetString(Constants.Prefs.PLAYERNAME), gameData.Score);
+            BackendAPI.Instance.PostScore( PlayerPrefs.GetString(Constants.Prefs.PLAYERNAME), gameData.Score, gameData.Time);
         }
 
         public void AddScore(int points)
