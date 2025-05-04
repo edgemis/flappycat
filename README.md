@@ -1,4 +1,4 @@
-Simple 2d infinite runner created with Unity 6, originally made for a university course. 
+Simple 2d infinite runner with online leaderboards. Created with Unity 6, originally made for a university course. 
 
 Lessons learned:
 - Basics of Unity UI Toolkit
